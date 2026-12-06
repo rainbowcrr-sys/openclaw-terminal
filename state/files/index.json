@@ -1,6 +1,6 @@
 {
-  "updated_at": "20261206T232210Z",
-  "count": 120,
+  "updated_at": "20261206T232325Z",
+  "count": 122,
   "files": [
     {
       "name": "usr/local/bin/LICENSE.txt",
@@ -195,6 +195,10 @@
       "size": 685
     },
     {
+      "name": "etc/systemd/system/default.target.wants/ollama.service",
+      "size": 479
+    },
+    {
       "name": "etc/systemd/system/emergency.target.wants/grub-initrd-fallback.service",
       "size": 409
     },
@@ -385,6 +389,10 @@
     {
       "name": "etc/systemd/system/network.target.wants/walinuxagent-network-setup.service",
       "size": 444
+    },
+    {
+      "name": "etc/systemd/system/ollama.service",
+      "size": 479
     },
     {
       "name": "etc/systemd/system/open-vm-tools.service.requires/vgauth.service",
