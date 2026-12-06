@@ -1,14 +1,14 @@
 {
-  "id": "snap_20261206T215231Z_284189",
-  "session_id": "47706284189",
-  "created_at": "20261206T215231Z",
+  "id": "snap_20261206T225720Z_894462",
+  "session_id": "47712894462",
+  "created_at": "20261206T225720Z",
   "vault": "ok",
   "interval_sec": "random:180-600",
-  "fingerprint": "acea03cd40753023d9bc3db1ae434c5d14678ccbcc983ab2cc47e714fc205635|a559fa9b49737550",
+  "fingerprint": "f5006ae00d7a0ad09892c25c56a3d51e60be42c3d497fdd2d88be2af974f0933|a559fa9b49737550",
   "bytes": 2835227,
   "parts": 1,
   "chunk": 4194304,
-  "part_prefix": "state/autosave/snap_20261206T215231Z_284189/part_",
+  "part_prefix": "state/autosave/snap_20261206T225720Z_894462/part_",
   "file_count": 185,
   "total_bytes": 34341967,
   "small_files": [
@@ -1424,7 +1424,7 @@
     "docker_images": "ghcr.io/github/gh-aw-mcpg:latest\nghcr.io/github/gh-aw-firewall/squid:latest\nghcr.io/github/gh-aw-firewall/agent:latest\nghcr.io/github/gh-aw-firewall/api-proxy:latest\nghcr.io/dependabot/dependabot-updater-core:latest\nghcr.io/github/github-mcp-server:latest\n",
     "docker_ps": "",
     "crontab": "(Command '['bash', '-c', 'crontab -l 2>/dev/null']' returned )",
-    "ports": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                 \nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=226,fd=19))              \nLISTEN 0      4096       127.0.0.1:39283      0.0.0.0:*    users:((\"cloudflared\",pid=5657,fd=8))                  \nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=226,fd=17))              \nLISTEN 0      5          127.0.0.1:8088       0.0.0.0:*    users:((\"python3\",pid=5692,fd=4))                      \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1213,fd=3),(\"systemd\",pid=1,fd=250))\nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1213,fd=4),(\"systemd\",pid=1,fd=261))\n",
+    "ports": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                 \nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=222,fd=19))              \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1036,fd=3),(\"systemd\",pid=1,fd=193))\nLISTEN 0      4096       127.0.0.1:39283      0.0.0.0:*    users:((\"cloudflared\",pid=5423,fd=9))                  \nLISTEN 0      5          127.0.0.1:8088       0.0.0.0:*    users:((\"python3\",pid=5479,fd=4))                      \nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=222,fd=17))              \nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1036,fd=4),(\"systemd\",pid=1,fd=194))\n",
     "kernel": "Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux\n"
   },
   "note": "全自动：内容变化才提交；接力后 restore.sh 自动解回"
