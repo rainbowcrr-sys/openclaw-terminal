@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1796597797824,
+  "status": "ready",
+  "version": 1796597809534,
   "site": "https://trial-listed-span-ellis.trycloudflare.com",
   "io": "https://managed-poems-lib-mountains.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-06T22:56:37Z",
+  "updated_at": "2026-12-06T22:56:49Z",
   "vm_id": "47712894462"
 }
