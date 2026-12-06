@@ -1,0 +1,64 @@
+name: 同步状态与终端页到公开镜像
+on:
+  push:
+    paths:
+      - 'state/services.json'
+      - 'index.html'
+  # VM 用 GITHUB_TOKEN 写的 push 不会触发工作流，定时兜底保证镜像不会长期落后
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      MIRROR_TOKEN: ${{ secrets.MIRROR_TOKEN }}
+      MIRROR_REPO: rainbowcrr-sys/openclaw-terminal-status
+    steps:
+      - uses: actions/checkout@v4
+      - name: 推送 services.json 与 index.html
+        run: |
+          python3 - <<'PY'
+          import os, json, base64, urllib.request, urllib.error, time
+          tok = os.environ['MIRROR_TOKEN']
+          repo = os.environ['MIRROR_REPO']
+          H = {'Authorization': 'Bearer ' + tok,
+               'Accept': 'application/vnd.github+json',
+               'X-GitHub-Api-Version': '2022-11-28',
+               'User-Agent': 'openclaw-terminal-mirror',
+               'Content-Type': 'application/json'}
+          pairs = [('state/services.json', 'services.json'),
+                   ('index.html', 'index.html')]
+          for src, dst in pairs:
+              if not os.path.isfile(src):
+                  print('skip (missing)', src); continue
+              data = open(src, 'rb').read()
+              api = 'https://api.github.com/repos/%s/contents/%s' % (repo, dst)
+              body = {'message': 'mirror: ' + dst,
+                      'content': base64.b64encode(data).decode(),
+                      'branch': 'main'}
+              try:
+                  r = urllib.request.Request(api + '?t=' + str(time.time()),
+                                            method='GET', headers=H)
+                  with urllib.request.urlopen(r, timeout=30) as f:
+                      body['sha'] = json.loads(f.read())['sha']
+              except Exception:
+                  body.pop('sha', None)
+              for a in range(4):
+                  try:
+                      r = urllib.request.Request(api,
+                          data=json.dumps(body).encode(), method='PUT', headers=H)
+                      with urllib.request.urlopen(r, timeout=30) as f:
+                          print('  OK', dst, 'HTTP', f.status); break
+                  except urllib.error.HTTPError as e:
+                      if e.code not in (409, 422):
+                          print('  ERR', dst, e.code, e.read()[:160]); break
+                      time.sleep(2)
+                  except Exception as e:
+                      print('  ERR', dst, str(e)[:100]); break
+          PY

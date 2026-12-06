@@ -1,0 +1,101 @@
+name: 执行命令并入库
+on:
+  repository_dispatch:
+    types: [run-command]
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 流式执行命令（边跑边回传原文）
+        env:
+          CMD: ${{ github.event.client_payload.command }}
+          TICKET: ${{ github.event.client_payload.ticket }}
+          BRANCH: ${{ github.ref_name }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          set -u
+          mkdir -p output state/live
+          d="output/$(date -u +%Y%m%dT%H%M%SZ)-${{ github.run_id }}"
+          mkdir -p "$d"
+          printf '%s\n' "$CMD" > "$d/command.txt"
+          export RUN_DIR="$d"
+          : > "$d/stdout.log"
+
+          # 后台：把 stdout 增量持续推到仓库，页面每 2s 拉一次 → 像真终端一样逐行刷
+          python3 scripts/sync.py &
+          SYNC_PID=$!
+
+          # 主命令：非交互 + 硬超时，绝不挂死；行缓冲保证即时落盘
+          (
+            cd "$d"
+            timeout 600 stdbuf -oL -eL bash -c "$CMD" </dev/null >> stdout.log 2>&1
+            echo $? > exit_code.txt
+            touch DONE
+          ) &
+          CMD_PID=$!
+          wait $CMD_PID || true
+          wait $SYNC_PID || true
+
+          echo "== 本轮输出行数：$(wc -l < "$d/stdout.log") =="
+          echo "== 产物 =="
+          find "$d" -type f | sort
+
+      - name: 写最终回复（兼容兜底）
+        env:
+          RUN_ID: ${{ github.run_id }}
+          TICKET: ${{ github.event.client_payload.ticket }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: |
+          python3 - <<'PY'
+          import json, os, glob, datetime, base64, urllib.request, urllib.error
+          repo=os.environ['GITHUB_REPOSITORY']; tok=os.environ['GH_TOKEN']
+          ds=sorted(glob.glob('output/*'))
+          d=next((x for x in ds if x.endswith('-'+os.environ['RUN_ID'])), ds[-1])
+          out=open(d+'/stdout.log',errors='replace').read().splitlines()
+          ec=open(d+'/exit_code.txt').read().strip() if os.path.exists(d+'/exit_code.txt') else '124'
+          cmd=open(d+'/command.txt').read().strip()
+          files=sorted(os.path.basename(p) for p in glob.glob(d+'/*') if os.path.isfile(p))
+          reply={"run_id":os.environ['RUN_ID'],"ticket":os.environ['TICKET'],"command":cmd,
+                 "exit_code":int(ec) if ec.isdigit() else ec,"stdout":out[:1000],
+                 "stdout_truncated":len(out)>1000,"dir":d,"files":files,
+                 "ended_at":datetime.datetime.utcnow().isoformat()+"Z"}
+          H={'Authorization':'Bearer '+tok,'Accept':'application/vnd.github+json',
+             'X-GitHub-Api-Version':'2022-11-28','User-Agent':'openclaw-terminal','Content-Type':'application/json'}
+          api='https://api.github.com/repos/'+repo+'/contents/state/last_reply.json'
+          def q(m,u,b=None):
+              r=urllib.request.Request(u,data=json.dumps(b).encode() if b is not None else None,method=m,headers=H)
+              try:
+                  with urllib.request.urlopen(r,timeout=25) as f: return f.status,json.loads(f.read() or b'{}')
+              except urllib.error.HTTPError as e:
+                  return e.code,json.loads(e.read() or b'{}')
+          st,j=q('GET',api+'?t='+str(datetime.datetime.now().timestamp()))
+          body={'message':'reply: '+os.environ['RUN_ID'],
+                'content':base64.b64encode(json.dumps(reply,ensure_ascii=False).encode()).decode(),
+                'branch':'main'}
+          if st==200: body['sha']=j['sha']
+          print('写回复:',q('PUT',api,body)[0])
+          PY
+
+      - name: 产物提交进仓库（供下一会话继承）
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add output state
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: 命令产物 #${{ github.run_id }}"
+            for i in 1 2 3; do
+              git pull --rebase -X ours || true
+              git push && break
+              sleep 3
+            done
+          fi

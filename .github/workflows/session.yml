@@ -1,0 +1,94 @@
+name: 会话容器
+on:
+  repository_dispatch:
+    types: [start-session]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: single-session-r2
+  cancel-in-progress: true
+
+jobs:
+  session:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 继承上一个会话的文件
+        run: |
+          echo "== 从仓库继承到的产物 =="
+          find output state -type f ! -name .gitkeep | sort | tail -n 40 || true
+          echo "共 $(find output state -type f ! -name .gitkeep | wc -l) 个文件"
+
+      - name: 初始化环境（恢复数据 / 起服务）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          BRANCH: ${{ github.ref_name }}
+          PANEL_KEY: ${{ secrets.PANEL_KEY }}
+          DATA_ENC_KEY: ${{ secrets.DATA_ENC_KEY }}
+        run: |
+          bash state/restore.sh
+          python3 scripts/svc_update.py '{"status":"ready"}'
+
+      - name: 启动交互式 Ubuntu PTY（随机 1~3h，段内留 15 分钟给影子机预热）
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          GITHUB_RUN_ID: ${{ github.run_id }}
+          BRANCH: ${{ github.ref_name }}
+          PANEL_KEY: ${{ secrets.PANEL_KEY }}
+        run: |
+          mkdir -p state/live state/in
+          # 明文快照按原路径解回会覆盖 checkout，强制拉最新版 PTY 桥
+          curl -fsS --max-time 20 -H "Authorization: Bearer $GH_TOKEN" -H "Accept: application/vnd.github.raw" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/pty_bridge.py?ref=main&t=$(date +%s)" \
+            -o /tmp/pty_bridge_new.py && [ -s /tmp/pty_bridge_new.py ] && cp /tmp/pty_bridge_new.py scripts/pty_bridge.py || true
+          python3 scripts/pty_bridge.py
+
+      - name: 段末保温 8 分钟（影子机接管窗口）
+        if: always()
+        run: sleep 480
+
+      - name: 自动开启下一个会话（仅当确有活 VM 时跳过）
+        if: always()
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          # 旧逻辑只看 standby_ready.json / relay.off「文件存在」就跳过。
+          # standby 一旦 failure 或跑完，这两个文件会永久锁死接力：没有活 VM，
+          # services.json 还标 ready 指向死隧道，Worker 只能回兜底页。
+          # 现在改为验证 standby_ready.json 里那个 run 是否真的还在跑。
+          alive=0
+          if gh api "repos/$GH_REPO/contents/state/standby_ready.json" --jq .content 2>/dev/null | base64 -d > /tmp/sr.json 2>/dev/null; then
+            sid=$(python3 -c 'import json;print(json.load(open("/tmp/sr.json")).get("session_id",""))' 2>/dev/null || true)
+            if [ -n "$sid" ]; then
+              st=$(gh api "repos/$GH_REPO/actions/runs/$sid" --jq .status 2>/dev/null || true)
+              echo "standby run=$sid status=$st"
+              case "$st" in
+                in_progress|queued|waiting) alive=1 ;;
+              esac
+            fi
+          fi
+          if [ "$alive" = "1" ]; then
+            echo "确有活影子机在跑，跳过 session.yml 接力"; exit 0
+          fi
+          # 没有活 VM：清掉陈旧锁，恢复接力链
+          for f in state/standby_ready.json state/relay.off; do
+            sha=$(gh api "repos/$GH_REPO/contents/$f" --jq .sha 2>/dev/null || true)
+            if [ -n "$sha" ]; then
+              gh api -X DELETE "repos/$GH_REPO/contents/$f" \
+                -f message="relay: 清理陈旧锁，恢复接力" -f sha="$sha" >/dev/null 2>&1 || true
+              echo "已清理 $f"
+            fi
+          done
+          ref=$(gh api "repos/$GH_REPO" --jq .default_branch)
+          gh workflow run session.yml --ref "$ref"
+          echo "兜底已开启下一个会话"

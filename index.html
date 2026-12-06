@@ -1,0 +1,975 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<title>ubuntu</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;background:#080b0e;overflow:hidden}
+body{color:#c9d1d9;font:13px/1.6 ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;display:flex;flex-direction:column}
+#bar{flex:0 0 auto;background:#11161c;border-bottom:1px solid #21262d;padding:7px 12px;display:flex;gap:10px;align-items:center;font-size:12px;color:#7d8590;white-space:nowrap;overflow:hidden}
+#bar b{color:#3fb950;font-weight:600}
+.dot{width:8px;height:8px;border-radius:50%;background:#3fb950;box-shadow:0 0 8px #3fb950;flex:0 0 auto}
+.dot.off{background:#f85149;box-shadow:0 0 8px #f85149}
+#eta{margin-left:auto;color:#58a6ff;font-variant-numeric:tabular-nums;flex:0 0 auto}
+#rl{flex:0 0 auto;background:#161b22;border:1px solid #30363d;color:#8b949e;border-radius:5px;padding:1px 7px;font:inherit;font-size:12px;cursor:pointer}
+#svc{flex:0 0 auto;display:none;gap:8px;align-items:center;flex-wrap:wrap;background:#0f1a24;border-bottom:1px solid #1f6feb55;padding:6px 12px;font-size:12px;color:#8b949e}
+#svc.show{display:flex}
+#svc a{color:#58a6ff;text-decoration:none;word-break:break-all}
+#svc .tag{color:#3fb950;font-weight:600}
+#svc code{color:#e6edf3;background:#161b22;padding:1px 5px;border-radius:4px;user-select:all}
+#auto{flex:0 0 auto;display:none;gap:8px;align-items:center;flex-wrap:wrap;background:#0d1c14;border-bottom:1px solid #2ea04355;padding:6px 12px;font-size:12px;color:#8b949e}
+#auto.show{display:flex}
+#auto .tag{color:#3fb950;font-weight:600}
+#auto b{color:#e6edf3;font-weight:600}
+#auto .warn{color:#d29922}
+#sshline{flex:0 0 auto;display:none;gap:10px;align-items:center;flex-wrap:wrap;background:#1a140b;border-bottom:1px solid #d2992266;padding:7px 12px;font-size:12px;color:#8b949e}
+#sshline.show{display:flex}
+#sshline .tag{color:#e3b341;font-weight:600;white-space:nowrap}
+#sshline code{color:#f0f6fc;background:#161b22;padding:2px 6px;border-radius:4px;user-select:all;-webkit-user-select:all;word-break:break-all}
+#screen{flex:1 1 auto;overflow-y:auto;padding:10px 12px 6px;white-space:pre-wrap;word-break:break-all}
+#screen::-webkit-scrollbar{width:6px}#screen::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
+.l{padding:0;min-height:1.6em}
+.raw{color:#d1d9e0}
+.dim{color:#484f58}
+.run{color:#58a6ff}
+.err{color:#ff7b72}
+#quick{flex:0 0 auto;display:flex;gap:6px;padding:6px 10px 0;overflow-x:auto;background:#0d1117;scrollbar-width:none}
+#quick::-webkit-scrollbar{display:none}
+.k{flex:0 0 auto;background:#161b22;border:1px solid #30363d;color:#8b949e;border-radius:6px;padding:5px 10px;font:inherit;font-size:12px;cursor:pointer;user-select:none;touch-action:manipulation}
+.k:active{background:#21262d}
+.k.on{background:#1f6feb;border-color:#58a6ff;color:#fff;box-shadow:0 0 10px #1f6feb88}
+.k.hot{border-color:#f85149;color:#ff7b72}
+.k.wide{flex:0 0 auto;min-width:44px}
+.k.sp{flex:1 1 auto;min-width:90px}
+#toggle{flex:0 0 auto;background:#21262d;border:1px solid #58a6ff;color:#58a6ff}
+#hint{flex:0 0 auto;color:#484f58;font-size:11px;padding:4px 12px 0;background:#0d1117}
+#dock{flex:0 0 auto;display:flex;align-items:stretch;gap:8px;padding:8px 12px 12px;background:#0d1117;border-top:1px solid #21262d}
+#ps{color:#3fb950;font-weight:700;align-self:center;flex:0 0 auto}
+#cmd{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:0;color:#e6edf3;font:inherit;caret-color:#3fb950;padding:4px 0}
+#send{flex:0 0 auto;background:#238636;border:0;border-radius:6px;color:#fff;font:inherit;font-weight:600;padding:6px 14px;cursor:pointer}
+#send:active{opacity:.8}
+/* 全键盘浮层 */
+#kb{position:fixed;display:none;z-index:50;background:#0b1016;border:1px solid #30363d;border-radius:10px;box-shadow:0 8px 30px #000a;padding:6px;width:min(760px,calc(100vw - 12px));user-select:none;touch-action:none}
+#kb.show{display:block}
+#kbhead{display:flex;align-items:center;gap:8px;cursor:move;padding:2px 4px 6px;color:#58a6ff;font-size:12px;touch-action:none}
+#kbhead span{flex:1}
+#kbclose{background:#21262d;border:1px solid #30363d;color:#8b949e;border-radius:5px;padding:2px 8px;font:inherit;cursor:pointer}
+.row{display:flex;gap:3px;margin-bottom:3px}
+.row .k{flex:1 1 0;min-width:0;padding:7px 2px;text-align:center;font-size:11px;white-space:nowrap}
+.row .k.w2{flex:1.5 1 0}
+.row .k.w3{flex:2 1 0}
+.row .k.w4{flex:3 1 0}
+.row .k.w6{flex:6 1 0}
+@media(max-width:480px){body{font-size:12px}#bar{font-size:11px}.row .k{padding:8px 1px;font-size:10px}#bar #repo{display:none}}
+/* 控制台浮层：会话管理 + 数据持久化 */
+.pb{flex:0 0 auto;background:#161b22;border:1px solid #30363d;color:#8b949e;border-radius:5px;padding:1px 6px;font:inherit;font-size:12px;cursor:pointer}
+.pb.hi{border-color:#58a6ff;color:#58a6ff}
+#pane{position:fixed;display:none;z-index:60;background:#0b1016;border:1px solid #30363d;border-radius:10px;box-shadow:0 10px 36px #000c;width:min(410px,calc(100vw - 12px));max-height:72vh;overflow:hidden;user-select:none;touch-action:none;flex-direction:column}
+#pane.show{display:flex}
+#panehead{display:flex;align-items:center;gap:8px;cursor:move;padding:9px 10px;border-bottom:1px solid #21262d;color:#58a6ff;font-size:12px;touch-action:none;flex:0 0 auto}
+#panehead span{flex:1}
+#paneclose{background:#21262d;border:1px solid #30363d;color:#8b949e;border-radius:5px;padding:2px 8px;font:inherit;cursor:pointer}
+#panetabs{display:flex;gap:4px;padding:7px 9px 0;flex:0 0 auto}
+.pt{flex:1;background:#161b22;border:1px solid #30363d;color:#8b949e;border-radius:6px 6px 0 0;padding:6px;font:inherit;font-size:12px;cursor:pointer}
+.pt.on{background:#1f6feb;border-color:#58a6ff;color:#fff}
+#panebody{overflow-y:auto;padding:10px;flex:1 1 auto}
+#panebody::-webkit-scrollbar{width:6px}#panebody::-webkit-scrollbar-thumb{background:#30363d;border-radius:3px}
+.tabpane{display:block}
+.sec{margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #21262d}
+.sec:last-child{border-bottom:0;margin-bottom:0;padding-bottom:0}
+.lbl{color:#8b949e;font-size:11px;margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px}
+.tiny{color:#6e7681;font-size:11px;line-height:1.5;margin-top:5px}
+.opt{display:flex;gap:8px;align-items:center;color:#e6edf3;font-size:12px;cursor:pointer}
+.opt input{accent-color:#1f6feb;width:15px;height:15px}
+.btn{background:#21262d;border:1px solid #30363d;color:#c9d1d9;border-radius:6px;padding:6px 10px;font:inherit;font-size:12px;cursor:pointer}
+.btn:active{background:#30363d}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.primary{background:#238636;border-color:#2ea043;color:#fff;font-weight:600}
+.btn.danger{border-color:#f8514966;color:#ff7b72}
+.btn.mini{padding:2px 7px;font-size:11px}
+.btn+.btn{margin-left:6px}
+.list{background:#0d1117;border:1px solid #21262d;border-radius:6px;padding:6px;max-height:210px;overflow-y:auto}
+.runrow,.filerow{display:flex;align-items:center;gap:6px;padding:4px 2px;border-bottom:1px solid #161b22;font-size:11px;flex-wrap:wrap}
+.runrow:last-child,.filerow:last-child{border-bottom:0}
+.rid{color:#58a6ff}.rst{font-size:10px}.rst.ok{color:#3fb950}.rst.warn{color:#d29922}.rst.dim{color:#6e7681}
+.rtime{color:#6e7681;margin-left:auto}
+.filerow a{color:#58a6ff;text-decoration:none;word-break:break-all;flex:1 1 auto;min-width:120px}
+.fsz{color:#6e7681;flex:0 0 auto}
+#panebody input[type=text],#copypath{width:100%;background:#0d1117;border:1px solid #30363d;border-radius:6px;color:#e6edf3;font:inherit;font-size:12px;padding:6px 8px;margin-bottom:6px;outline:0}
+#copypath:focus{border-color:#58a6ff}
+.msg{color:#3fb950;font-size:11px;min-height:1.4em;margin-top:8px;word-break:break-all}
+.msg.bad{color:#ff7b72}
+
+/* ===== 纯 Ubuntu 终端：只留终端本身，说明/状态/提示全部不显示 ===== */
+html,body{background:#300a24!important;color:#eeeeec!important;
+  font-family:"Ubuntu Mono","DejaVu Sans Mono",Menlo,Consolas,monospace!important}
+#bar{background:#2c0922!important;border-bottom:1px solid #5c2a4d!important;
+  color:#d5c4d1!important;padding:5px 10px!important}
+#bar b,#repo,#eta,#title,#svc,#auto,#sshline,#sys,#hint{display:none!important}
+#screen{background:#300a24!important;color:#eeeeec!important;padding:12px 14px!important}
+.l{color:#eeeeec!important;padding:0!important}
+.raw{color:#eeeeec!important}
+#quick{background:#2c0922!important;padding:6px 10px 0!important}
+#dock{background:#2c0922!important;border-top:1px solid #5c2a4d!important}
+#ps{color:#8ae234!important}
+#cmd{color:#eeeeec!important;caret-color:#8ae234!important}
+#send{background:#4e9a06!important}
+#rl,.k,.pb,.btn{background:#3d1233!important;border-color:#6b3a5c!important;color:#d5c4d1!important}
+#kb,#pane{background:#2c0922!important;border-color:#6b3a5c!important}
+.tiny,.lbl,#kbhead span,#panehead span,#pane,#bs,#bp,#rl{display:none!important}
+</style>
+</head>
+<body>
+<div id="bar"><span class="dot" id="dot"></span><b id="title">terminal</b><span id="repo"></span><span id="eta"></span><button class="pb" id="bs" title="会话管理：新建 / 删除 Actions">⧉</button><button class="pb" id="bp" title="数据持久化">⇪</button><button id="rl" title="强制重载最新版">↻</button></div>
+<div id="svc"><span class="tag" id="svctag">● 服务已就绪</span><span id="svcurl"></span><span id="svcauth"></span><span id="svctime"></span><span id="svcsnap"></span></div>
+<div id="auto"><span class="tag">● 全自动保护中</span><span id="autoInfo">正在读取…</span><span id="autoTime"></span></div>
+<div id="sshline"><span class="tag">⌘ 真 SSH</span><span id="sshtxt"></span></div>
+<div id="screen"><div id="sys"></div><div id="term"></div></div>
+<div id="quick">
+  <button class="k" id="qctrl">CTRL</button>
+  <button class="k hot" data-k="ctrl-c">C</button>
+  <button class="k hot" data-k="ctrl-d">D</button>
+  <button class="k hot" data-k="ctrl-z">Z</button>
+  <button class="k" data-k="enter">↵</button>
+  <button class="k" data-k="up">↑</button>
+  <button class="k" data-k="down">↓</button>
+  <button class="k" data-k="tab">TAB</button>
+  <button class="k" data-k="esc">ESC</button>
+  <button class="k" id="toggle">⌨</button>
+</div>
+<div id="hint"></div>
+<div id="dock"><span id="ps">$</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder=""><button id="send">↵</button></div>
+
+<div id="kb">
+  <div id="kbhead"><span>⌨</span><button id="kbclose">✕</button></div>
+  <div id="kbrows"></div>
+</div>
+
+<div id="pane">
+  <div id="panehead"><span>⚙</span><button id="paneclose">✕</button></div>
+  <div id="panetabs">
+    <button class="pt on" data-t="sess">会话 Actions</button>
+    <button class="pt" data-t="persist">数据持久化</button>
+  </div>
+  <div id="panebody">
+    <div class="tabpane" id="tab-sess">
+      <div class="sec">
+        <div class="lbl">当前 / 历史会话</div>
+        <div id="runlist" class="list">读取中…</div>
+      </div>
+      <div class="sec">
+        <label class="opt"><input type="checkbox" id="inherit" checked> 新建时继承上一个会话的数据</label>
+        <div class="tiny"></div>
+        <div style="margin-top:9px"><button class="btn primary" id="newrun">➕ 新建会话</button><button class="btn" id="refresh">刷新列表</button></div>
+      </div>
+      <div id="sessmsg" class="msg"></div>
+    </div>
+    <div class="tabpane" id="tab-persist" style="display:none">
+      <div class="sec">
+        <label class="opt"><input type="checkbox" id="autocol" checked> 全自动保护（默认开启，不用管）</label>
+        <div class="tiny"></div>
+      </div>
+      <div class="sec">
+        <div class="lbl">当前保护状态</div>
+        <div id="autoStat" class="list">读取中…</div>
+      </div>
+      <div class="sec">
+        <div class="lbl">可直接点开的文件 <button class="btn mini" id="refreshup">刷新</button></div>
+        <div id="uplist" class="list">读取中…</div>
+        <div class="tiny"></div>
+      </div>
+      <div class="sec">
+        <button class="btn" id="donow">⏱ 立即保存一次</button>
+        <div class="tiny"></div>
+      </div>
+      <div id="pmsg" class="msg"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+const BUILD='20261205-ubuntu-ansi';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* 强制绕缓存：URL 不带当前版本号就跳一次，sessionStorage 防死循环 */
+(function(){
+  if(location.search.includes('v='+BUILD))return;
+  if(sessionStorage.getItem('gh_jump')===BUILD)return;
+  sessionStorage.setItem('gh_jump',BUILD);
+  location.replace(location.pathname+'?v='+BUILD+'&_='+Date.now());
+})();
+
+function guess(){
+  const h=location.hostname;
+  if(h.endsWith('.github.io')){
+    const owner=h.slice(0,-10),seg=location.pathname.split('/').filter(Boolean);
+    return {owner,repo:seg[0]||(owner+'.github.io')};
+  }
+  return {owner:'rainbowcrr-sys',repo:'openclaw-terminal'};
+}
+const G=guess();
+$('#repo').textContent=`${G.owner}/${G.repo}`;
+$('#title').textContent=`ubuntu@${G.repo}`;
+const base=()=>`https://api.github.com/repos/${G.owner}/${G.repo}`;
+const H=()=>({Authorization:`Bearer ${localStorage.getItem('gh_console_token')||''}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28','Content-Type':'application/json'});
+const LIVE='state/live/session.json', INDIR='state/in';
+
+/* ---------- 系统行（少量） ---------- */
+let sysLines=[];
+try{sysLines=JSON.parse(localStorage.getItem('gh_sys')||'[]');}catch(e){sysLines=[];}
+if(localStorage.getItem('gh_sys_ver')!==BUILD){
+  sysLines=[];localStorage.setItem('gh_sys','[]');localStorage.setItem('gh_sys_ver',BUILD);
+}
+function say(){}
+$('#sys').innerHTML=sysLines.map(o=>`<div class="l ${o.r}">${esc(o.x)}</div>`).join('');
+
+/* ---------- 终端仿真：真 Ubuntu ANSI 颜色（16 / 256 / RGB） ---------- */
+const C16=['#2e3436','#cc0000','#4e9a06','#c4a000','#3465a4','#75507b','#06989a','#d3d7cf',
+           '#555753','#ef2929','#8ae234','#fce94f','#729fcf','#ad7fa8','#34e2e2','#eeeeec'];
+function cube256(n){
+  if(n<16)return C16[n];
+  if(n<232){const q=[0,95,135,175,215,255],i=n-16;
+    return '#'+[q[Math.floor(i/36)],q[Math.floor((i%36)/6)],q[i%6]]
+      .map(x=>x.toString(16).padStart(2,'0')).join('');}
+  const v=8+(n-232)*10;
+  return '#'+[v,v,v].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+function cssOf(st){
+  const fg=st.rev?(st.bg||'#300a24'):st.fg, bg=st.rev?(st.fg||'#eeeeec'):st.bg, o=[];
+  if(fg)o.push('color:'+fg);
+  if(bg)o.push('background:'+bg);
+  if(st.b)o.push('font-weight:700');
+  if(st.d)o.push('opacity:.7');
+  if(st.i)o.push('font-style:italic');
+  if(st.u)o.push('text-decoration:underline');
+  if(st.s)o.push('text-decoration:line-through');
+  return o.join(';');
+}
+function emulate(lines,tail){
+  let rows=[[]],r=0,c=0;
+  const st={fg:null,bg:null,b:false,d:false,i:false,u:false,s:false,rev:false};
+  const cur=()=>cssOf(st);
+  const putc=ch=>{if(r>=rows.length)rows.push([]);rows[r][c]={ch:ch,s:cur()};c++;};
+  const sgr=p=>{
+    const a=(p||'').split(';').map(x=>x===''?0:(parseInt(x,10)||0));
+    for(let k=0;k<a.length;k++){
+      const v=a[k];
+      if(v===0){st.fg=st.bg=null;st.b=st.d=st.i=st.u=st.s=st.rev=false;}
+      else if(v===1)st.b=true; else if(v===2)st.d=true;
+      else if(v===3)st.i=true; else if(v===4)st.u=true;
+      else if(v===7)st.rev=true; else if(v===9)st.s=true;
+      else if(v===22){st.b=false;st.d=false;} else if(v===23)st.i=false;
+      else if(v===24)st.u=false; else if(v===27)st.rev=false; else if(v===29)st.s=false;
+      else if(v>=30&&v<=37)st.fg=C16[v-30];
+      else if(v>=40&&v<=47)st.bg=C16[v-40];
+      else if(v>=90&&v<=97)st.fg=C16[v-82];
+      else if(v>=100&&v<=107)st.bg=C16[v-92];
+      else if(v===39)st.fg=null; else if(v===49)st.bg=null;
+      else if(v===38||v===48){
+        const isFg=(v===38),mode=a[k+1];
+        if(mode===5&&a[k+2]!==undefined){const col=cube256(a[k+2]);if(isFg)st.fg=col;else st.bg=col;k+=2;}
+        else if(mode===2&&a[k+4]!==undefined){
+          const col='#'+[a[k+2],a[k+3],a[k+4]]
+            .map(x=>Math.max(0,Math.min(255,x)).toString(16).padStart(2,'0')).join('');
+          if(isFg)st.fg=col;else st.bg=col;k+=4;}
+      }
+    }
+  };
+  const feed=str=>{
+    for(let i=0;i<str.length;i++){
+      const ch=str[i];
+      if(ch==='\r'){c=0;continue;}
+      if(ch==='\n'){r++;if(r>=rows.length)rows.push([]);c=0;continue;}
+      if(ch==='\b'){c=Math.max(0,c-1);continue;}
+      if(ch==='\t'){const n=8-(c%8);for(let j=0;j<n;j++)putc(' ');continue;}
+      if(ch==='\x07'){continue;}
+      if(ch==='\x1b'){
+        if(str[i+1]===']'){i+=2;while(i<str.length&&str[i]!=='\x07'&&str[i]!=='\\')i++;continue;}
+        if(str[i+1]==='['){
+          i+=2;let p='';
+          while(i<str.length&&/[0-9;?]/.test(str[i])){p+=str[i];i++;}
+          const f=str[i]||'',n=parseInt(p,10)||1;
+          if(f==='m')sgr(p.replace(/\?/g,''));
+          else if(f==='K'){if(!rows[r])rows[r]=[];rows[r].length=c;}
+          else if(f==='J'){rows=[[]];r=0;c=0;}
+          else if(f==='A')r=Math.max(0,r-n);
+          else if(f==='B'){r+=n;while(r>=rows.length)rows.push([]);}
+          else if(f==='C')c+=n;
+          else if(f==='D')c=Math.max(0,c-n);
+          else if(f==='G')c=n-1;
+          else if(f==='H'||f==='f'){r=0;c=0;}
+          else if(f==='~'&&p==='3'&&rows[r])rows[r].splice(c,1);
+          continue;
+        }
+        i+=1;continue;
+      }
+      if(ch>=' '&&ch!=='\x7f')putc(ch);
+    }
+  };
+  for(const ln of lines){feed(ln);feed('\n');}
+  if(tail)feed(tail);
+  while(rows.length>600)rows.shift();
+  return rows;
+}
+function rowHtml(row){
+  let out='',cs=null,buf='';
+  for(let i=0;i<row.length;i++){
+    const cell=row[i]||{ch:' ',s:''},ss=cell.s||'';
+    if(ss!==cs){if(buf)out+=cs?'<span style="'+cs+'">'+esc(buf)+'</span>':esc(buf);cs=ss;buf='';}
+    buf+=cell.ch;
+  }
+  if(buf)out+=cs?'<span style="'+cs+'">'+esc(buf)+'</span>':esc(buf);
+  return out||'&nbsp;';
+}
+let lastSig='';
+function renderTerm(lines,tail){
+  const sig=lines.length+'|'+(lines[lines.length-1]||'')+'|'+tail;
+  if(sig===lastSig)return;lastSig=sig;
+  const rows=emulate(lines,tail);
+  $('#term').innerHTML=rows.map(x=>'<div class="l">'+rowHtml(x)+'</div>').join('');
+  $('#screen').scrollTop=$('#screen').scrollHeight;
+}
+
+/* ---------- API ---------- */
+async function api(path,opts={}){
+  const r=await fetch(base()+path,{...opts,headers:H()});
+  if(!r.ok)throw new Error(`${r.status} ${(await r.text()).slice(0,140)}`);
+  return r.status===204?null:r.json();
+}
+async function dispatch(type,payload={}){
+  await api('/dispatches',{method:'POST',body:JSON.stringify({event_type:type,client_payload:payload})});
+}
+function b64(bytes){let s='';for(let i=0;i<bytes.length;i+=8192)s+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(s);}
+function decB64(s){const bin=atob(s.replace(/\n/g,''));return new TextDecoder().decode(Uint8Array.from(bin,c=>c.charCodeAt(0)));}
+
+/* ---------- 输入：严格串行 + 只创建不更新 ----------
+   Contents API 明确要求同一路径的写必须串行；带 sha 的「读-改-写」
+   在连发/多按键时必然 409，缺 sha 又 422。这里每个输入写一个全新
+   唯一文件（创建不需要 sha），再把所有请求排成一条链，一次只发一个。 */
+let seqBase=Math.max(Number(localStorage.getItem('gh_seq')||0),Date.now()*1000);
+let sendChain=Promise.resolve();
+function enqueue(fn){ sendChain=sendChain.then(fn,fn); return sendChain; }
+function sayOnce(t){
+  if(sysLines.some(o=>o.x===t))return;
+  say('run',t);
+}
+async function putInput(bytes){
+  const seq=++seqBase;localStorage.setItem('gh_seq',String(seq));
+  const payload=JSON.stringify({seq,data:b64(new Uint8Array(bytes)),at:Date.now()});
+  const content=b64(new TextEncoder().encode(payload));
+  for(let a=0;a<6;a++){
+    const name=`${seq}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,8)}.json`;
+    try{
+      // 故意不带 sha：这是 create，不是 update
+      await api(`/contents/${INDIR}/${name}`,{method:'PUT',body:JSON.stringify({
+        message:'stdin '+seq,content,branch:'main'})});
+      return true;
+    }catch(e){
+      if(a===5){
+        say('err','输入发送失败（重试 6 次）：'+String(e.message).slice(0,90));
+        return false;
+      }
+      await new Promise(r=>setTimeout(r,350*(a+1)));
+    }
+  }
+}
+/* 低延迟：输入直接 POST 到同域 /io/in，Worker 反代后写进 PTY fd，
+   不经过仓库 commit。隧道不可用时才回退仓库通道（那条才需要串行防 409）。 */
+async function ioSend(bytes){
+  try{
+    const r=await fetch('/io/in',{method:'POST',cache:'no-store',
+      headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({data:b64(new Uint8Array(bytes))})});
+    return r.ok;
+  }catch(e){return false;}
+}
+async function sendBytes(bytes){
+  if(await ioSend(bytes))return true;
+  return enqueue(()=>putInput(bytes));
+}
+const sendStr=s=>sendBytes(new TextEncoder().encode(s));
+
+/* ---------- 会话 ---------- */
+let sessionRun=null,sessionStart=0,sessionDur=180,seenSession=Number(localStorage.getItem('gh_s')||0);
+async function ensureSession(){
+  let j;
+  try{j=await api('/actions/workflows/session.yml/runs?status=in_progress&per_page=5');}
+  catch(e){say('err','连接失败：'+e.message);return;}
+  const runs=j.workflow_runs||[];
+  if(runs.length){attach(runs[0]);return;}
+  try{
+    await dispatch('start-session');say('dim','● 正在拉起 Ubuntu 会话…');
+    for(let i=0;i<24;i++){
+      await new Promise(r=>setTimeout(r,1800));
+      const k=await api('/actions/workflows/session.yml/runs?status=in_progress&per_page=5');
+      if(k.workflow_runs&&k.workflow_runs.length){attach(k.workflow_runs[0]);return;}
+    }
+    say('err','会话启动超时，稍后自动重试');
+  }catch(e){say('err','开启失败：'+e.message);}
+}
+function attach(r){sessionRun=r.id;sessionStart=new Date(r.run_started_at).getTime();seenSession=r.id;localStorage.setItem('gh_s',String(r.id));dot(true);tick();}
+function dot(on){$('#dot').className='dot'+(on?'':' off');}
+function tick(){
+  if(!sessionStart)return;
+  const left=sessionStart+sessionDur*60*1000-Date.now();
+  if(left<=0){$('#eta').textContent='接力中…';return;}
+  const h=Math.floor(left/3600000),m=Math.floor(left%3600000/60000),s=Math.floor(left%60000/1000);
+  $('#eta').textContent=`剩余 ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')} → 自动接力`;
+}
+
+/* ---------- 轮询 ---------- */
+let curSid='',waited=false,started=Date.now(),lastSvc='',lastSvcAt=0,lastSnap='';
+async function pollSnap(force){
+  if(!force && Date.now()-(window.__snapAt||0)<60000)return;
+  window.__snapAt=Date.now();
+  try{
+    const j=await api('/contents/state/autosave/manifest.json?t='+Date.now());
+    if(j.content===lastSnap)return;lastSnap=j.content;
+    const m=JSON.parse(decB64(j.content));
+    $('#svcsnap').innerHTML='<span style="color:#3fb950">· VM 快照 '+esc(m.id||'')+
+      ' '+(m.bytes?(m.bytes/1048576).toFixed(0)+'MB/'+(m.parts||0)+'片':'')+'</span>';
+  }catch(e){}
+}
+async function pollSvc(force){
+  if(!force && Date.now()-lastSvcAt < 12000)return;
+  lastSvcAt=Date.now();
+  try{
+    const j=await api('/contents/state/services.json?t='+Date.now());
+    if(j.content===lastSvc)return;lastSvc=j.content;
+    const s=JSON.parse(decB64(j.content));
+    const site=String(s.site_url||''),panel=String(s.panel_url||''),st=String(s.status||'');
+    if(!site&&!panel){$('#svc').classList.remove('show');}
+    $('#svctag').textContent=st==='ready'?'● 固定入口已就绪':
+      (st==='switching'?'⟳ 服务切换中，请刷新':'● 服务状态 '+esc(st||'未知'));
+    $('#svcurl').innerHTML=
+      (site?'<a href="'+esc(site)+'" target="_blank" rel="noopener">'+esc(site)+'</a>　':'')+
+      (panel?'<a href="'+esc(panel)+'" target="_blank" rel="noopener">'+esc(panel)+'</a>　':'');
+    $('#svcauth').innerHTML='主站与终端分离　· 终端首次访问在域名后加 <code>?k=你设的口令</code>';
+    $('#svctime').textContent=s.version?('· v'+esc(String(s.version).slice(-6))):'';
+    // 平时不挂彩色横幅；只有切换窗口才提示一句
+    if(st==='switching')$('#svc').classList.add('show');
+    else $('#svc').classList.remove('show');
+    // 真 SSH：手机 Termius / JuiceSSH 直接连，密码就是访问口令
+    const sh=s.ssh;
+    if(sh&&sh.host&&sh.port){
+      const k=new URLSearchParams(location.search).get('k')||'你的访问口令';
+      $('#sshtxt').innerHTML='<code>ssh -p '+esc(String(sh.port))+' '+
+        esc(String(sh.user||'runner'))+'@'+esc(String(sh.host))+'</code> '+
+        '密码 <code>'+esc(k)+'</code>　· 免费隧道约 60 分钟换地址，本行自动刷新';
+      $('#sshline').classList.add('show');
+    }else $('#sshline').classList.remove('show');
+  }catch(e){/* 文件还没生成 */}
+}
+async function poll(){ pollSvc();pollSnap();pollAuto(); }
+
+let ioSince=0;
+function applyFrame(d){
+  if(d.session_id){
+    if(curSid&&d.session_id!==curSid){
+      say('dim',`⟳ 上一会话结束，新会话 #${d.session_id} 已继承仓库文件`);
+      lastSig='';ioSince=0;
+    }
+    curSid=d.session_id;
+  }
+  if(d.dur_min)sessionDur=Number(d.dur_min)||180;
+  if(!waited){waited=true;sayOnce('● Ubuntu 终端已接入');}
+}
+/* 兜底：隧道没起来 / 切换窗口期，才读仓库里的低频快照 */
+async function repoPoll(){
+  try{
+    const j=await api(`/contents/${LIVE}?t=${Date.now()}`);
+    const d=JSON.parse(decB64(j.content));
+    applyFrame(d);
+    renderTerm(d.lines||[],d.tail||'');
+  }catch(e){
+    const sec=Math.floor((Date.now()-started)/1000);
+    if(!waited&&sec>15)say('dim','● 会话已派发，runner 正在排队 / 启动 Ubuntu…');
+  }
+}
+/* 主通道：同域长轮询，VM 一有输出立刻返回，端到端约 0.1~0.3 秒 */
+async function ioPoll(){
+  while(true){
+    try{
+      const r=await fetch('/io/out?since='+ioSince+'&_='+Date.now(),{cache:'no-store'});
+      if(!r.ok)throw new Error('io '+r.status);
+      const d=await r.json();
+      if(d.session_id||d.dur_min)applyFrame(d);
+      if(d.seq&&d.seq>ioSince&&d.lines){
+        ioSince=d.seq;
+        renderTerm(d.lines,d.tail||'');
+      }
+      dot(true);
+    }catch(e){
+      try{await repoPoll();}catch(_){}
+      await sleep(900);
+    }
+  }
+}
+
+/* ---------- 键盘 ---------- */
+const SHIFT_MAP={'`':'~','1':'!','2':'@','3':'#','4':'$','5':'%','6':'^','7':'&','8':'*','9':'(','0':')','-':'_','=':'+','[':'{',']':'}','\\':'|',';':':',"'":'"',',':'<','.':'>','/':'?'};
+const SPECIAL={
+  enter:'\r',backspace:'\x7f',tab:'\t',esc:'\x1b',space:' ',
+  up:'\x1b[A',down:'\x1b[B',right:'\x1b[C',left:'\x1b[D',
+  home:'\x1b[H',end:'\x1b[F',insert:'\x1b[2~',delete:'\x1b[3~',pgup:'\x1b[5~',pgdn:'\x1b[6~',
+  f1:'\x1bOP',f2:'\x1bOQ',f3:'\x1bOR',f4:'\x1bOS',f5:'\x1b[15~',f6:'\x1b[17~',
+  f7:'\x1b[18~',f8:'\x1b[19~',f9:'\x1b[20~',f10:'\x1b[21~',f11:'\x1b[23~',f12:'\x1b[24~'
+};
+const ROWS=[
+  [['esc','Esc'],['f1','F1'],['f2','F2'],['f3','F3'],['f4','F4'],['f5','F5'],['f6','F6'],['f7','F7'],['f8','F8'],['f9','F9'],['f10','F10'],['f11','F11'],['f12','F12']],
+  [['char','`'],['char','1'],['char','2'],['char','3'],['char','4'],['char','5'],['char','6'],['char','7'],['char','8'],['char','9'],['char','0'],['char','-'],['char','='],['backspace','⌫','w2']],
+  [['tab','Tab','w2'],['char','q'],['char','w'],['char','e'],['char','r'],['char','t'],['char','y'],['char','u'],['char','i'],['char','o'],['char','p'],['char','['],['char',']'],['char','\\']],
+  [['caps','Caps','w2'],['char','a'],['char','s'],['char','d'],['char','f'],['char','g'],['char','h'],['char','j'],['char','k'],['char','l'],['char',';'],['char',"'"],['enter','↵','w2']],
+  [['shift','Shift','w3'],['char','z'],['char','x'],['char','c'],['char','v'],['char','b'],['char','n'],['char','m'],['char',','],['char','.'],['char','/'],['shift','Shift','w3']],
+  [['ctrl','Ctrl','w2'],['alt','Alt','w2'],['space','Space','w6'],['alt','Alt','w2'],['ctrl','Ctrl','w2'],['left','←'],['up','↑'],['down','↓'],['right','→']],
+  [['insert','Ins'],['delete','Del'],['home','Home'],['end','End'],['pgup','PgUp'],['pgdn','PgDn'],['ctrl-c','^C'],['ctrl-d','^D'],['ctrl-z','^Z'],['ctrl-l','^L']]
+];
+let ctrlOn=false,altOn=false,shiftOn=false,capsOn=false;
+function syncMods(){
+  $('#qctrl').classList.toggle('on',ctrlOn);
+  document.querySelectorAll('.k[data-mod]').forEach(b=>b.classList.toggle('on',{
+    ctrl:ctrlOn,alt:altOn,shift:shiftOn,caps:capsOn}[b.dataset.mod]));
+  $('#hint').textContent=(ctrlOn||altOn||shiftOn||capsOn)
+    ? `修饰键已选中：${[ctrlOn&&'Ctrl',altOn&&'Alt',shiftOn&&'Shift',capsOn&&'Caps'].filter(Boolean).join('+')} → 点任意键组合发送；再点修饰键取消`
+    : '';
+}
+function toggleMod(m){
+  if(m==='ctrl')ctrlOn=!ctrlOn;
+  if(m==='alt')altOn=!altOn;
+  if(m==='shift')shiftOn=!shiftOn;
+  if(m==='caps')capsOn=!capsOn;
+  syncMods();
+}
+function clearMods(){ctrlOn=altOn=shiftOn=false;syncMods();}
+async function keyPress(kind,val){
+  if(kind==='ctrl'||kind==='alt'||kind==='shift'||kind==='caps'){toggleMod(kind);return;}
+  let out='';
+  if(kind==='ctrl-c')out='\x03';
+  else if(kind==='ctrl-d')out='\x04';
+  else if(kind==='ctrl-z')out='\x1a';
+  else if(kind==='ctrl-l')out='\x0c';
+  else if(SPECIAL[kind])out=SPECIAL[kind];
+  else if(kind==='char'){
+    let ch=val;
+    const upper=shiftOn||capsOn;
+    if(/[a-z]/.test(ch)&&upper)ch=ch.toUpperCase();
+    else if(upper&&SHIFT_MAP[ch])ch=SHIFT_MAP[ch];
+    if(altOn)out='\x1b'+ch;
+    else if(ctrlOn)out=String.fromCharCode(ch.toUpperCase().charCodeAt(0)-64);
+    else out=ch;
+  }
+  if(!out)return;
+  const label=kind.startsWith('ctrl-')?kind:(val||kind);
+  if(kind.startsWith('ctrl-'))say('dim',`[${kind.toUpperCase()}]`);
+  await sendBytes(new TextEncoder().encode(out));
+  if(kind!=='ctrl'&&kind!=='alt'&&kind!=='shift'&&kind!=='caps'){shiftOn=false;ctrlOn=false;altOn=false;syncMods();}
+}
+/* 快捷条 */
+$('#qctrl').onclick=()=>toggleMod('ctrl');
+document.querySelectorAll('#quick .k[data-k]').forEach(b=>{
+  b.onclick=()=>{
+    const k=b.dataset.k;
+    if(k.startsWith('ctrl-')){
+      const map={'ctrl-c':'\x03','ctrl-d':'\x04','ctrl-z':'\x1a','ctrl-l':'\x0c'};
+      say('dim',`[发送 ${k.toUpperCase()}]`);sendStr(map[k]||'');return;
+    }
+    keyPress(k==='enter'?'enter':k,k);
+  };
+});
+/* 全键盘 */
+$('#kbrows').innerHTML=ROWS.map(row=>`<div class="row">${row.map(([kind,val,w])=>{
+  const mod=['ctrl','alt','shift','caps'].includes(kind)?`data-mod="${kind}"`:'';
+  return `<button class="k ${w||''}" data-kind="${esc(kind)}" data-val="${esc(val||'')}" ${mod}>${esc(val)}</button>`;
+}).join('')}</div>`).join('');
+document.querySelectorAll('#kbrows .k').forEach(b=>{
+  b.onclick=()=>keyPress(b.dataset.kind,b.dataset.val);
+});
+/* 展开 / 收起 / 拖动 */
+function toggleKb(show){
+  $('#kb').classList.toggle('show',show);
+  $('#toggle').textContent=show?'✕':'⌨';
+  if(show){
+    const p=JSON.parse(localStorage.getItem('gh_kbpos')||'null');
+    if(p){$('#kb').style.left=p.x+'px';$('#kb').style.top=p.y+'px';$('#kb').style.bottom='auto';}
+    else{$('#kb').style.left='6px';$('#kb').style.bottom='118px';$('#kb').style.top='auto';}
+  }
+}
+$('#toggle').onclick=()=>toggleKb(!$('#kb').classList.contains('show'));
+$('#kbclose').onclick=()=>toggleKb(false);
+(function(){
+  const hd=$('#kbhead'),kb=$('#kb');let dragging=false,ox=0,oy=0;
+  const down=e=>{
+    if(e.target.id==='kbclose')return;
+    dragging=true;const p=e.touches?e.touches[0]:e;
+    const rect=kb.getBoundingClientRect();
+    kb.style.bottom='auto';ox=p.clientX-rect.left;oy=p.clientY-rect.top;
+    hd.setPointerCapture&&e.pointerId!=null&&hd.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  const move=e=>{
+    if(!dragging)return;const p=e.touches?e.touches[0]:e;
+    const x=Math.max(0,Math.min(innerWidth-60,p.clientX-ox));
+    const y=Math.max(0,Math.min(innerHeight-40,p.clientY-oy));
+    kb.style.left=x+'px';kb.style.top=y+'px';
+    e.preventDefault();
+  };
+  const up=()=>{
+    if(!dragging)return;dragging=false;
+    localStorage.setItem('gh_kbpos',JSON.stringify({x:parseFloat(kb.style.left)||0,y:parseFloat(kb.style.top)||0}));
+  };
+  hd.addEventListener('mousedown',down);hd.addEventListener('touchstart',down,{passive:false});
+  window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:false});
+  window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
+})();
+
+/* ---------- 输入框 ---------- */
+async function submit(){
+  const v=$('#cmd').value;if(!v)return;
+  $('#cmd').value='';
+  if(!localStorage.getItem('gh_console_token')){
+    localStorage.setItem('gh_console_token',v.trim());say('dim','✓ 令牌已存本机');await ensureSession();return;
+  }
+  if(v==='clear'){sysLines=[];localStorage.setItem('gh_sys','[]');$('#sys').innerHTML='';lastSig='';return;}
+  if(v===':status'){say('raw',`${G.owner}/${G.repo} · 会话 #${sessionRun||'—'} · ${$('#eta').textContent||'未启动'}`);return;}
+  await sendStr(v+'\r');
+}
+$('#send').onclick=submit;
+$('#cmd').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();submit();}});
+$('#rl').onclick=()=>location.replace(location.pathname+'?v='+BUILD+'&_='+Date.now());
+
+/* ---------- 控制台：会话管理 + 数据持久化 ----------
+   配置写进仓库 state/console_config.json（换设备/接力不丢），本机再存一份兜底。
+   所有写操作都排进 sendChain 同级的一条串行链，避免和输入/pty 抢 sha。 */
+const CFG='state/console_config.json';
+const DEFAULT_CFG={inherit:true,auto_persist:true,interval_sec:60};
+let cfg=Object.assign({},DEFAULT_CFG,(()=>{try{return JSON.parse(localStorage.getItem('gh_cfg')||'{}')}catch(e){return {}}})());
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const isActive=s=>s==='in_progress'||s==='queued'||s==='pending';
+const sq=s=>"'"+String(s).replace(/'/g,"'\\''")+"'";
+const smsg=(t,bad)=>{$('#sessmsg').textContent=t;$('#sessmsg').className='msg'+(bad?' bad':'');};
+const pmsg=(t,bad)=>{$('#pmsg').textContent=t;$('#pmsg').className='msg'+(bad?' bad':'');};
+
+async function putFile(path,text,msg){
+  for(let a=0;a<5;a++){
+    let sha=null;
+    try{const j=await api('/contents/'+path+'?t='+Date.now());sha=j.sha;}catch(e){}
+    try{
+      const body={message:msg||('update '+path),content:b64(new TextEncoder().encode(text)),branch:'main'};
+      if(sha)body.sha=sha;                       // 创建不带 sha，更新必须带
+      await api('/contents/'+path,{method:'PUT',body:JSON.stringify(body)});
+      return true;
+    }catch(e){
+      if(a===4)throw e;
+      await sleep(300*(a+1));
+    }
+  }
+}
+async function delFile(path,msg){
+  let sha;
+  try{const j=await api('/contents/'+path+'?t='+Date.now());sha=j.sha;}
+  catch(e){return true;}                         // 本来就不存在
+  await api('/contents/'+path,{method:'DELETE',body:JSON.stringify({
+    message:msg||('delete '+path),sha,branch:'main'})});
+  return true;
+}
+function applyCfg(){
+  $('#inherit').checked=!!cfg.inherit;
+  $('#autocol').checked=cfg.auto_persist!==false;
+}
+async function loadCfg(){
+  try{
+    const j=await api('/contents/'+CFG+'?t='+Date.now());
+    cfg=Object.assign({},DEFAULT_CFG,JSON.parse(decB64(j.content)));
+    localStorage.setItem('gh_cfg',JSON.stringify(cfg));
+  }catch(e){
+    // 仓库里还没有配置：初始化一份，之后换设备/接力都能读到
+    try{await putFile(CFG,JSON.stringify(Object.assign({},cfg,{updated_at:new Date().toISOString()}),null,2),'config: 初始化控制台设置');}catch(_){}
+  }
+  applyCfg();
+}
+async function saveCfg(patch){
+  cfg=Object.assign({},cfg,patch,{updated_at:new Date().toISOString()});
+  localStorage.setItem('gh_cfg',JSON.stringify(cfg));
+  try{await putFile(CFG,JSON.stringify(cfg,null,2),'config: 控制台设置（持久化）');}
+  catch(e){pmsg('配置写回仓库失败：'+e.message,true);}
+  applyCfg();
+}
+
+/* --- 会话 --- */
+async function listRuns(){
+  const j=await api('/actions/workflows/session.yml/runs?per_page=12');
+  return j.workflow_runs||[];
+}
+function fmtRun(r){
+  const st=r.status,cls=st==='in_progress'?'ok':(isActive(st)?'warn':'dim');
+  const act=isActive(st);
+  const tm=(r.run_started_at||r.created_at||'').slice(11,19)||'—';
+  return `<div class="runrow"><span class="rid">#${r.id}</span><span class="rst ${cls}">${esc(st)}</span>`+
+    `<span class="rtime">${esc(tm)}</span>`+
+    `<button class="btn mini" data-act="cancel" data-id="${r.id}" ${act?'':'disabled'}>取消</button>`+
+    `<button class="btn mini danger" data-act="del" data-id="${r.id}">删除</button></div>`;
+}
+async function refreshRuns(){
+  try{
+    const rs=await listRuns();
+    $('#runlist').innerHTML=rs.length?rs.map(fmtRun).join(''):'<div class="tiny"></div>';
+    $('#runlist').querySelectorAll('button[data-act]').forEach(b=>{
+      b.onclick=()=>runAction(b.dataset.act,+b.dataset.id);
+    });
+  }catch(e){$('#runlist').innerHTML='<div class="err">读取失败：'+esc(e.message)+'</div>';}
+}
+async function runAction(act,id){
+  smsg('处理 #'+id+' …');
+  try{
+    if(act==='cancel'){
+      await api('/actions/runs/'+id+'/cancel',{method:'POST'});
+    }else{
+      const j=await api('/actions/runs/'+id);
+      if(isActive(j.status)){
+        await api('/actions/runs/'+id+'/cancel',{method:'POST'});
+        for(let i=0;i<20;i++){
+          await sleep(1500);
+          const k=await api('/actions/runs/'+id);
+          if(!isActive(k.status))break;
+        }
+      }
+      await api('/actions/runs/'+id,{method:'DELETE'});
+    }
+    smsg('✓ #'+id+' 已'+(act==='cancel'?'取消':'删除'));
+    await refreshRuns();
+  }catch(e){smsg('失败：'+e.message,true);}
+}
+async function clearRuntime(){
+  // 不继承时清空「实时运行态」；state/uploads/ 与配置、框架永远保留
+  const t=await api('/git/trees/main?recursive=1');
+  // 自动保护的数据永远不删：不继承只是清「运行态」，不是删用户数据
+  const keep=new Set(['state/.gitkeep','state/restore.sh','state/console_config.json',
+                      'output/.gitkeep','state/relay.off','state/autosave.off',
+                      'state/last_restore.json']);
+  const protectedPrefix=['state/autosave/','state/files/','state/uploads/'];
+  const todel=(t.tree||[]).filter(x=>x.type==='blob'&&!keep.has(x.path)
+    &&!protectedPrefix.some(p=>x.path.startsWith(p))&&(
+    x.path.startsWith('state/live/')||x.path.startsWith('state/in/')||
+    x.path==='state/services.json'||x.path==='state/last_reply.json'||
+    x.path.startsWith('state/snapshot/')||x.path.startsWith('output/')||
+    x.path==='state/restore.log'||x.path==='state/tunnel.log'||
+    x.path==='state/panel_install.log'
+  )).map(x=>x.path);
+  if(!todel.length)return 0;
+  for(let a=0;a<6;a++){
+    const ref=await api('/git/ref/heads/main'),head=ref.object.sha;
+    const cm=await api('/git/commits/'+head);
+    const nt=await api('/git/trees',{method:'POST',body:JSON.stringify({
+      base_tree:cm.tree.sha,tree:todel.map(p=>({path:p,mode:'100644',type:'blob',sha:null}))})});
+    const nc=await api('/git/commits',{method:'POST',body:JSON.stringify({
+      message:'console: 新建会话（不继承）清空运行态',tree:nt.sha,parents:[head]})});
+    try{
+      await api('/git/refs/heads/main',{method:'PATCH',body:JSON.stringify({sha:nc.sha,force:false})});
+      return todel.length;
+    }catch(e){if(a===5)throw e;await sleep(400*(a+1));}
+  }
+  return 0;
+}
+async function newSession(){
+  const inherit=$('#inherit').checked;
+  await saveCfg({inherit});
+  const btn=$('#newrun');btn.disabled=true;
+  try{
+    smsg('① 暂停自动接力…');
+    await putFile('state/relay.off','paused by console\n','console: pause auto relay');
+
+    smsg('② 取消现有会话…');
+    const rs=await listRuns();
+    const active=rs.filter(r=>isActive(r.status));
+    for(const r of active){try{await api('/actions/runs/'+r.id+'/cancel',{method:'POST'});}catch(e){}}
+    // 等它们彻底结束，避免 always() 在删 relay.off 之后才触发多开
+    for(let i=0;i<30;i++){
+      await sleep(1500);
+      const k=await listRuns();
+      if(!k.some(r=>active.some(a=>a.id===r.id)&&isActive(r.status)))break;
+    }
+
+    if(!inherit){
+      smsg('③ 清空运行态（自动保护的数据保留）…');
+      const n=await clearRuntime();
+      smsg('③ 已清 '+n+' 个运行态文件，快照/文件镜像保留');
+    }else smsg('③ 继承：保留仓库全部数据');
+
+    smsg('④ 恢复接力并开启新会话…');
+    await delFile('state/relay.off','console: resume auto relay');
+    await dispatch('start-session');
+    for(let i=0;i<30;i++){
+      await sleep(1800);
+      const k=await api('/actions/workflows/session.yml/runs?status=in_progress&per_page=5');
+      if(k.workflow_runs&&k.workflow_runs.length){attach(k.workflow_runs[0]);break;}
+    }
+    curSid='';waited=false;lastSig='';
+    // ⑤ 兜底接力若迟到多开了一个，只保留刚 attach 的这个
+    await sleep(2500);
+    const all=await listRuns();
+    for(const r of all){
+      if(r.id!==sessionRun&&isActive(r.status)){
+        try{await api('/actions/runs/'+r.id+'/cancel',{method:'POST'});}catch(e){}
+      }
+    }
+    smsg('✓ 新会话已开启，快照会自动解回（无需操作）');
+    await refreshRuns();refreshUploads();
+  }catch(e){
+    smsg('失败：'+e.message,true);
+    try{await delFile('state/relay.off','console: resume auto relay');}catch(_){}
+  }finally{btn.disabled=false;}
+}
+
+/* --- 持久化 --- */
+function rawUrl(name){
+  return `https://raw.githubusercontent.com/${G.owner}/${G.repo}/main/state/files/`+
+    name.split('/').map(encodeURIComponent).join('/');
+}
+async function refreshUploads(){
+  try{
+    const j=await api('/contents/state/files/index.json?t='+Date.now());
+    const d=JSON.parse(decB64(j.content));
+    const fs=d.files||[];
+    $('#uplist').innerHTML=fs.length?fs.map(f=>
+      `<div class="filerow"><a href="${esc(rawUrl(f.name))}" target="_blank" rel="noopener">${esc(f.name)}</a>`+
+      `<span class="fsz">${(Number(f.size||0)/1024).toFixed(1)} KB</span></div>`).join('')
+      :'<div class="tiny"></div>';
+  }catch(e){$('#uplist').innerHTML='<div class="tiny"></div>';}
+}
+let lastAuto='',lastAutoAt=0;
+async function pollAuto(force){
+  if(!force&&Date.now()-lastAutoAt<30000)return;
+  lastAutoAt=Date.now();
+  try{
+    const j=await api('/contents/state/autosave/manifest.json?t='+Date.now());
+    if(j.content===lastAuto)return;lastAuto=j.content;
+    const m=JSON.parse(decB64(j.content));
+    const mb=(m.bytes||0)/1048576, tot=(m.total_bytes||0)/1048576;
+    const iv=String(m.interval_sec||'');
+    const ivTxt=iv.startsWith('random:')?'3~10 分钟':(iv?esc(iv)+' 秒':'自动');
+    const ins=m.install||{};
+    $('#autoInfo').innerHTML=`已保护 <b>${esc(String(m.file_count||0))}</b> 个文件 · `+
+      `快照 <b>${mb.toFixed(1)} MB</b> / ${esc(String(m.parts||0))} 片 · 每 <b>${ivTxt}</b>自动检测 · `+
+      `已记录 <b>${esc(String((ins.apt||[]).length))}</b> 个 apt 包 · 接力自动重装`;
+    $('#autoTime').textContent=m.created_at?('· 上次 '+esc(String(m.created_at).slice(9,11)+':'+String(m.created_at).slice(11,13)+':'+String(m.created_at).slice(13,15))+'Z'):'';
+    $('#auto').classList.remove('show');
+    $('#autoStat').innerHTML=
+      `<div class="runrow"><span class="rst ok">● 运行中</span><span class="rtime">${esc(m.created_at||'')}</span></div>`+
+      `<div class="runrow"><span>快照</span><span class="rid">${esc(m.id||'')}</span></div>`+
+      `<div class="runrow"><span>覆盖 ${esc(String((m.watch_dirs||[]).length))} 类目录 · ${esc(String(m.file_count||0))} 文件 · 原始 ${tot.toFixed(1)} MB</span></div>`+
+      `<div class="runrow"><span>安装清单</span><span class="rid">apt ${esc(String(((m.install||{}).apt||[]).length))} · npm-g ${esc(String(((m.install||{}).npm_global||[]).length))} · 项目 ${esc(String(((m.install||{}).npm_projects||[]).length))} · unit ${esc(String(((m.install||{}).systemctl_enabled||[]).length))}</span></div>`+
+      `<div class="tiny" style="padding:5px 2px">内容不变就不提交；仓库恒定只留 1 份快照。装过的包、项目依赖、自启服务和 ~/autostart 脚本接力后自动重放。</div>`;
+  }catch(e){
+    $('#autoInfo').innerHTML='<span class="warn">守护进程启动中，首轮自动保存约 30 秒后完成</span>';
+    $('#auto').classList.remove('show');
+    $('#autoStat').innerHTML='<div class="tiny"></div>';
+  }
+}
+$('#autocol').onchange=async()=>{
+  const on=$('#autocol').checked;
+  await saveCfg({auto_persist:on});
+  try{
+    if(on)await delFile('state/autosave.off','console: enable autosave');
+    else await putFile('state/autosave.off','paused by console\n','console: pause autosave');
+    pmsg('✓ 全自动保护已'+(on?'开启':'暂停'));
+  }catch(e){pmsg('切换失败：'+e.message,true);}
+};
+$('#donow').onclick=async()=>{
+  await sendStr('python3 /tmp/autosave.py --once 2>&1 | tail -n 3; echo SAVE_DONE\n');
+  pmsg('已触发一次立即保存（其实不点也会自动跑）');
+  setTimeout(()=>{pollAuto(true);refreshUploads();},6000);
+};
+$('#refreshup').onclick=()=>{refreshUploads();pollAuto(true);};
+$('#newrun').onclick=newSession;
+$('#refresh').onclick=refreshRuns;
+$('#inherit').onchange=()=>saveCfg({inherit:$('#inherit').checked});
+
+/* --- 面板开关 / tab / 拖动 --- */
+function openPane(which){
+  const first=!$('#pane').classList.contains('show');
+  $('#pane').classList.add('show');
+  switchTab(which);
+  if(first){
+    const p=JSON.parse(localStorage.getItem('gh_panepos')||'null');
+    if(p){$('#pane').style.left=p.x+'px';$('#pane').style.top=p.y+'px';$('#pane').style.bottom='auto';}
+    else{$('#pane').style.left='6px';$('#pane').style.bottom='112px';$('#pane').style.top='auto';}
+  }
+  refreshRuns();refreshUploads();pollAuto(true);
+}
+function switchTab(t){
+  $('#tab-sess').style.display=t==='sess'?'block':'none';
+  $('#tab-persist').style.display=t==='persist'?'block':'none';
+  document.querySelectorAll('.pt').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  $('#bs').classList.toggle('hi',t==='sess');
+  $('#bp').classList.toggle('hi',t==='persist');
+}
+document.querySelectorAll('.pt').forEach(b=>b.onclick=()=>switchTab(b.dataset.t));
+$('#bs').onclick=()=>$('#pane').classList.contains('show')&&$('#tab-sess').style.display!=='none'
+  ?$('#pane').classList.remove('show'):openPane('sess');
+$('#bp').onclick=()=>$('#pane').classList.contains('show')&&$('#tab-persist').style.display!=='none'
+  ?$('#pane').classList.remove('show'):openPane('persist');
+$('#paneclose').onclick=()=>$('#pane').classList.remove('show');
+(function(){
+  const hd=$('#panehead'),pn=$('#pane');let dragging=false,ox=0,oy=0;
+  const down=e=>{
+    if(e.target.id==='paneclose')return;
+    dragging=true;const p=e.touches?e.touches[0]:e;
+    const rect=pn.getBoundingClientRect();pn.style.bottom='auto';
+    ox=p.clientX-rect.left;oy=p.clientY-rect.top;
+    hd.setPointerCapture&&e.pointerId!=null&&hd.setPointerCapture(e.pointerId);
+    e.preventDefault();
+  };
+  const move=e=>{
+    if(!dragging)return;const p=e.touches?e.touches[0]:e;
+    const x=Math.max(0,Math.min(innerWidth-60,p.clientX-ox));
+    const y=Math.max(0,Math.min(innerHeight-40,p.clientY-oy));
+    pn.style.left=x+'px';pn.style.top=y+'px';e.preventDefault();
+  };
+  const up=()=>{
+    if(!dragging)return;dragging=false;
+    localStorage.setItem('gh_panepos',JSON.stringify({x:parseFloat(pn.style.left)||0,y:parseFloat(pn.style.top)||0}));
+  };
+  hd.addEventListener('mousedown',down);hd.addEventListener('touchstart',down,{passive:false});
+  window.addEventListener('mousemove',move);window.addEventListener('touchmove',move,{passive:false});
+  window.addEventListener('mouseup',up);window.addEventListener('touchend',up);
+})();
+
+/* ---------- 启动 ---------- */
+(async()=>{
+  if(!localStorage.getItem('gh_console_token')){
+    say('dim','首次使用：在下方粘贴访问令牌并回车（只存本浏览器）');
+    $('#cmd').placeholder='粘贴访问令牌后回车…';dot(false);return;
+  }
+  // 换设备 / 接力后对齐仓库里已有输入的最大序号（目录超 1000 文件也不怕）
+  try{
+    const j=await api(`/contents/${INDIR}?t=${Date.now()}`);
+    if(Array.isArray(j))for(const x of j){
+      const n=parseInt(String(x.name).split('_',1)[0],10);
+      if(!isNaN(n)&&n>seqBase)seqBase=n;
+    }
+  }catch(e){}
+  localStorage.setItem('gh_seq',String(seqBase));
+  await loadCfg();
+  await ensureSession();poll();pollSvc(true);pollSnap(true);pollAuto(true);
+  ioPoll();                       // 低延迟主通道，后台常驻长轮询
+  setInterval(poll,1200);
+  setInterval(async()=>{
+    try{
+      const j=await api('/actions/workflows/session.yml/runs?per_page=6');
+      const cur=(j.workflow_runs||[]).find(r=>r.status==='in_progress');
+      if(cur){
+        if(seenSession&&cur.id!==seenSession&&sessionRun&&cur.id!==sessionRun)say('dim',`⟳ 自动接力：新会话 #${cur.id} 已开启，仓库文件继承`);
+        if(!sessionRun||cur.id!==sessionRun)attach(cur);
+        tick();
+      }else dot(false);
+    }catch(e){}
+  },10000);
+  setInterval(tick,1000);
+})();
+</script>
+</body>
+</html>

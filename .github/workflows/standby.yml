@@ -1,0 +1,90 @@
+name: 影子机预热
+on:
+  workflow_dispatch:
+    inputs:
+      prev_run_id:
+        description: '上一会话 ID'
+        required: false
+        default: ''
+
+permissions:
+  contents: write
+  actions: write
+
+# 只约束「影子机之间」不并发；旧机是 session.yml，group 不同，仍可并存 15 分钟。
+# 之前多台 standby 并发互相覆盖 services.json，导致永远卡在 switching。
+concurrency:
+  group: single-standby
+  cancel-in-progress: false
+
+jobs:
+  standby:
+    runs-on: ubuntu-latest
+    timeout-minutes: 200
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+      GITHUB_RUN_ID: ${{ github.run_id }}
+      BRANCH: ${{ github.ref_name }}
+      STANDBY_SKIP_RESTORE: '1'
+      PANEL_KEY: ${{ secrets.PANEL_KEY }}
+      DATA_ENC_KEY: ${{ secrets.DATA_ENC_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 从仓库解回快照（前台等完成）
+        run: bash state/restore.sh
+
+      - name: 起主站隧道并写服务清单（此刻才标 switching）
+        env:
+          SET_SWITCHING: '1'
+        run: bash scripts/expose_panel.sh
+
+      - name: 健康检查：隧道 + 终端固定域名
+        id: health
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, socket, sys, urllib.request
+          s = json.load(open('state/services.json'))
+          io_ok = False
+          if str(s.get('io', '')).startswith('https://'):
+              try:
+                  import urllib.request
+                  u = s['io'].rstrip('/') + '/io/ping'
+                  with urllib.request.urlopen(u, timeout=8) as f:
+                      io_ok = f.status == 200
+              except Exception: io_ok = False
+          # io 隧道 ping 抖动只记警告，不作为硬门槛：否则一台 standby 没绿
+          # 就永远不写 ready，Worker 会一直停在「服务切换中」。
+          ok = (str(s.get('site', '')).startswith('https://')
+                and str(s.get('panel', '')).startswith('https://'))
+          print('  健康检查 ready=%s site=%s io=%s(仅提示) panel=%s'
+                % (ok, bool(s.get('site')), io_ok, bool(s.get('panel'))), file=sys.stderr)
+          # 没绿就不写 ready：Worker 会一直停在切换页，绝不把半启动的机器露出去
+          print('ready=1' if ok else 'ready=0')
+          PY
+
+      - name: 写 ready + 关闭旧接力
+        if: steps.health.outputs.ready == '1'
+        run: |
+          # 切换页至少可见一次（Worker 自带 10 秒自动刷新），再放行
+          sleep 10
+          python3 scripts/svc_update.py '{"status":"ready"}'
+          printf '{"session_id":"%s","at":"%s"}\n' \
+            "$GITHUB_RUN_ID" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" > state/standby_ready.json
+          python3 scripts/persist.py state/standby_ready.json state/standby_ready.json || true
+          printf 'paused by standby\n' > state/relay.off
+          python3 scripts/persist.py state/relay.off state/relay.off || true
+          echo "影子机已就绪，旧接力关闭"
+
+      - name: 成为新主会话（随机 1~3h，段内留 15 分钟给下一个影子机）
+        if: steps.health.outputs.ready == '1'
+        run: python3 scripts/pty_bridge.py
+
+      - name: 段末保温 8 分钟
+        if: steps.health.outputs.ready == '1'
+        run: sleep 480
+
+      - name: 兜底：本轮异常没派发下一个影子机就补一次
+        if: always()
+        run: python3 scripts/standby_guard.py

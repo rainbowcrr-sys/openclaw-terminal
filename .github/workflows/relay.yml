@@ -1,0 +1,40 @@
+name: 会话接力兜底
+on:
+  workflow_run:
+    workflows: ["会话容器"]
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  relay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: 影子机就绪就关掉旧接力，避免多开
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          ref=$(gh api "repos/$GH_REPO" --jq .default_branch)
+          if gh api "repos/$GH_REPO/contents/state/standby_ready.json" --jq .sha >/dev/null 2>&1; then
+            echo "影子机已就绪并接管，旧接力关闭"; exit 0
+          fi
+          if gh api "repos/$GH_REPO/contents/state/relay.off" --jq .sha >/dev/null 2>&1; then
+            echo "检测到 relay.off，停止接力"; exit 0
+          fi
+          n=$(gh api "repos/$GH_REPO/actions/workflows/session.yml/runs?per_page=10" \
+              --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="pending")] | length')
+          if [ "$n" -gt 0 ]; then
+            echo "已有 $n 个会话在跑/排队，跳过"; exit 0
+          fi
+          m=$(gh api "repos/$GH_REPO/actions/workflows/standby.yml/runs?per_page=10" \
+              --jq '[.workflow_runs[] | select(.status=="in_progress" or .status=="queued" or .status=="pending")] | length')
+          if [ "$m" -gt 0 ]; then
+            echo "已有 $m 个影子机在预热，跳过"; exit 0
+          fi
+          gh workflow run session.yml --ref "$ref"
+          echo "兜底已开启下一个会话"

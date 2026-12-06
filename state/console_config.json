@@ -1,0 +1,5 @@
+{
+  "inherit": true,
+  "auto_persist": true,
+  "interval_sec": 60
+}

@@ -1,0 +1,25 @@
+name: 主站边缘 Worker 更新
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+      CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GITHUB_REPOSITORY: ${{ github.repository }}
+    steps:
+      - name: 取部署脚本（不依赖 checkout 快照）
+        run: |
+          curl -fsS -H "Authorization: Bearer $GH_TOKEN" \
+               -H "Accept: application/vnd.github.raw" \
+               "https://api.github.com/repos/$GITHUB_REPOSITORY/contents/scripts/cf_edge_deploy.py?ref=main" \
+               -o /tmp/cf_edge_deploy.py
+      - name: 上传新 site-edge 并实测固定域名
+        run: python3 /tmp/cf_edge_deploy.py
