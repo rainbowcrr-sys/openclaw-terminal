@@ -10,7 +10,7 @@ StartLimitBurst=5
 [Service]
 Type=oneshot
 RemainAfterExit=yes
-Environment=HCA_CLOUD_PROVIDER=aws
+
 ExecStart=/opt/primer/primer
 Restart=on-failure
 RestartSec=10s
