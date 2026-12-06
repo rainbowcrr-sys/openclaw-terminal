@@ -1,16 +1,16 @@
 {
-  "id": "snap_20261206T234101Z_894462",
-  "session_id": "47712894462",
-  "created_at": "20261206T234101Z",
+  "id": "snap_20261206T235550Z_303062",
+  "session_id": "47716303062",
+  "created_at": "20261206T235550Z",
   "vault": "ok",
   "interval_sec": "random:180-600",
-  "fingerprint": "cb3a0b453047b89ebae4accbda47948359126dee4e04d17536f635de6a47593d|5dcce7d5c2667fbf",
-  "bytes": 2835425,
+  "fingerprint": "4a4c5242e3099907b85ce2cbb0c1e5f1c167eed4e8bae0e317b7219ad0982019|5dcce7d5c2667fbf",
+  "bytes": 2835431,
   "parts": 1,
   "chunk": 4194304,
-  "part_prefix": "state/autosave/snap_20261206T234101Z_894462/part_",
+  "part_prefix": "state/autosave/snap_20261206T235550Z_303062/part_",
   "file_count": 187,
-  "total_bytes": 34342925,
+  "total_bytes": 34342973,
   "small_files": [
     "usr/local/bin/LICENSE.txt",
     "usr/local/bin/activate-global-python-argcomplete",
@@ -1427,7 +1427,7 @@
     "docker_images": "ghcr.io/github/gh-aw-mcpg:latest\nghcr.io/github/gh-aw-firewall/squid:latest\nghcr.io/github/gh-aw-firewall/agent:latest\nghcr.io/github/gh-aw-firewall/api-proxy:latest\nghcr.io/dependabot/dependabot-updater-core:latest\nghcr.io/github/github-mcp-server:latest\n",
     "docker_ps": "",
     "crontab": "(Command '['bash', '-c', 'crontab -l 2>/dev/null']' returned )",
-    "ports": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                 \nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=222,fd=19))              \nLISTEN 0      511        127.0.0.1:18789      0.0.0.0:*    users:((\"MainThread\",pid=7166,fd=100))                 \nLISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*    users:((\"ollama\",pid=6186,fd=4))                       \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1036,fd=3),(\"systemd\",pid=1,fd=252))\nLISTEN 0      4096       127.0.0.1:39283      0.0.0.0:*    users:((\"cloudflared\",pid=5423,fd=9))                  \nLISTEN 0      5          127.0.0.1:8088       0.0.0.0:*    users:((\"python3\",pid=5479,fd=4))                      \nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=222,fd=17))              \nLISTEN 0      511            [::1]:18789         [::]:*    users:((\"MainThread\",pid=7166,fd=101))                 \nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1036,fd=4),(\"systemd\",pid=1,fd=253))\n",
+    "ports": "State  Recv-Q Send-Q Local Address:Port  Peer Address:PortProcess                                                 \nLISTEN 0      4096   127.0.0.53%lo:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=218,fd=17))              \nLISTEN 0      4096       127.0.0.1:11434      0.0.0.0:*    users:((\"ollama\",pid=6112,fd=4))                       \nLISTEN 0      4096      127.0.0.54:53         0.0.0.0:*    users:((\"systemd-resolve\",pid=218,fd=19))              \nLISTEN 0      4096         0.0.0.0:22         0.0.0.0:*    users:((\"sshd\",pid=1018,fd=3),(\"systemd\",pid=1,fd=264))\nLISTEN 0      4096       127.0.0.1:39283      0.0.0.0:*    users:((\"cloudflared\",pid=5450,fd=11))                 \nLISTEN 0      5          127.0.0.1:8088       0.0.0.0:*    users:((\"python3\",pid=5490,fd=4))                      \nLISTEN 0      4096            [::]:22            [::]:*    users:((\"sshd\",pid=1018,fd=4),(\"systemd\",pid=1,fd=265))\n",
     "kernel": "Linux runnervm5g69j 7.0.0-1020-azure #21-Ubuntu SMP PREEMPT Tue Oct 27 22:34:38 UTC 2026 x86_64 GNU/Linux\n"
   },
   "note": "全自动：内容变化才提交；接力后 restore.sh 自动解回"
