@@ -1,0 +1,21 @@
+[Unit]
+After=network-online.target
+Wants=network-online.target
+# Retry a few times on transient errors. The unit is considered failed only
+# after StartLimitBurst attempts inside StartLimitIntervalSec. These directives
+# must live in [Unit]; systemd ignores them when placed under [Service].
+StartLimitIntervalSec=300s
+StartLimitBurst=5
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+
+ExecStart=/opt/primer/primer
+Restart=on-failure
+RestartSec=10s
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

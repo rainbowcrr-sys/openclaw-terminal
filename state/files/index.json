@@ -1,0 +1,487 @@
+{
+  "updated_at": "20261206T145249Z",
+  "count": 120,
+  "files": [
+    {
+      "name": "usr/local/bin/LICENSE.txt",
+      "size": 4943
+    },
+    {
+      "name": "usr/local/bin/activate-global-python-argcomplete",
+      "size": 253
+    },
+    {
+      "name": "usr/local/bin/bazel",
+      "size": 2343
+    },
+    {
+      "name": "usr/local/bin/bazelisk",
+      "size": 2343
+    },
+    {
+      "name": "usr/local/bin/corepack",
+      "size": 174
+    },
+    {
+      "name": "usr/local/bin/n",
+      "size": 55570
+    },
+    {
+      "name": "usr/local/bin/npm",
+      "size": 54
+    },
+    {
+      "name": "usr/local/bin/npx",
+      "size": 2921
+    },
+    {
+      "name": "usr/local/bin/pipx",
+      "size": 206
+    },
+    {
+      "name": "usr/local/bin/register-python-argcomplete",
+      "size": 246
+    },
+    {
+      "name": "usr/local/bin/userpath",
+      "size": 219
+    },
+    {
+      "name": "usr/local/bin/yarn",
+      "size": 1015
+    },
+    {
+      "name": "usr/local/bin/yarnpkg",
+      "size": 1015
+    },
+    {
+      "name": "usr/local/bin/zstdgrep",
+      "size": 4105
+    },
+    {
+      "name": "usr/local/bin/zstdless",
+      "size": 197
+    },
+    {
+      "name": "var/lib/mysql/ib_buffer_pool",
+      "size": 3467
+    },
+    {
+      "name": "var/lib/mysql/mysql_upgrade_history",
+      "size": 242
+    },
+    {
+      "name": "etc/cron.d/e2scrub_all",
+      "size": 188
+    },
+    {
+      "name": "etc/cron.d/php",
+      "size": 712
+    },
+    {
+      "name": "etc/mysql/debian-start",
+      "size": 120
+    },
+    {
+      "name": "etc/postgresql/18/main/environment",
+      "size": 315
+    },
+    {
+      "name": "etc/postgresql/18/main/pg_ctl.conf",
+      "size": 143
+    },
+    {
+      "name": "etc/postgresql/18/main/pg_hba.conf",
+      "size": 5934
+    },
+    {
+      "name": "etc/postgresql/18/main/pg_ident.conf",
+      "size": 2681
+    },
+    {
+      "name": "etc/postgresql/18/main/postgresql.conf",
+      "size": 32830
+    },
+    {
+      "name": "etc/postgresql/18/main/start.conf",
+      "size": 317
+    },
+    {
+      "name": "etc/profile.d/01-locale-fix.sh",
+      "size": 96
+    },
+    {
+      "name": "etc/profile.d/70-systemd-shell-extra.sh",
+      "size": 1484
+    },
+    {
+      "name": "etc/profile.d/80-systemd-osc-context.sh",
+      "size": 4476
+    },
+    {
+      "name": "etc/profile.d/Z99-cloud-locale-test.sh",
+      "size": 3415
+    },
+    {
+      "name": "etc/profile.d/Z99-cloudinit-warnings.sh",
+      "size": 844
+    },
+    {
+      "name": "etc/profile.d/apps-bin-path.sh",
+      "size": 840
+    },
+    {
+      "name": "etc/profile.d/bash_completion.sh",
+      "size": 747
+    },
+    {
+      "name": "etc/profile.d/debuginfod.sh",
+      "size": 923
+    },
+    {
+      "name": "etc/profile.d/gawk.sh",
+      "size": 757
+    },
+    {
+      "name": "etc/profile.d/linux-base-sgx.sh",
+      "size": 62
+    },
+    {
+      "name": "etc/systemd/system/chronyd.service",
+      "size": 2003
+    },
+    {
+      "name": "etc/systemd/system/cloud-final.service.wants/snapd.seeded.service",
+      "size": 308
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-config.service",
+      "size": 1154
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-final.service",
+      "size": 1256
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-init-local.service",
+      "size": 1243
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-init-main.service",
+      "size": 1014
+    },
+    {
+      "name": "etc/systemd/system/cloud-init.target.wants/cloud-init-network.service",
+      "size": 1399
+    },
+    {
+      "name": "etc/systemd/system/dbus-org.freedesktop.ModemManager1.service",
+      "size": 515
+    },
+    {
+      "name": "etc/systemd/system/dbus-org.freedesktop.resolve1.service",
+      "size": 1991
+    },
+    {
+      "name": "etc/systemd/system/default.target.wants/netavark-dhcp-proxy.service",
+      "size": 248
+    },
+    {
+      "name": "etc/systemd/system/default.target.wants/nvmefc-boot-connections.service",
+      "size": 628
+    },
+    {
+      "name": "etc/systemd/system/default.target.wants/nvmf-autoconnect.service",
+      "size": 685
+    },
+    {
+      "name": "etc/systemd/system/emergency.target.wants/grub-initrd-fallback.service",
+      "size": 409
+    },
+    {
+      "name": "etc/systemd/system/final.target.wants/snapd.system-shutdown.service",
+      "size": 608
+    },
+    {
+      "name": "etc/systemd/system/firewalld.service.wants/netavark-firewalld-reload.service",
+      "size": 414
+    },
+    {
+      "name": "etc/systemd/system/getty.target.wants/getty@tty1.service",
+      "size": 2028
+    },
+    {
+      "name": "etc/systemd/system/graphical.target.wants/udisks2.service",
+      "size": 207
+    },
+    {
+      "name": "etc/systemd/system/hibernate.target.wants/grub2-common.service",
+      "size": 772
+    },
+    {
+      "name": "etc/systemd/system/hosted-compute-agent.service",
+      "size": 262
+    },
+    {
+      "name": "etc/systemd/system/hv-kvp-daemon.service.d/override.conf",
+      "size": 173
+    },
+    {
+      "name": "etc/systemd/system/hybrid-sleep.target.wants/grub2-common.service",
+      "size": 772
+    },
+    {
+      "name": "etc/systemd/system/iscsi.service",
+      "size": 1007
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/ModemManager.service",
+      "size": 515
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/chrony.service",
+      "size": 2003
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/console-setup.service",
+      "size": 343
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/containerd.service",
+      "size": 1242
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/cron.service",
+      "size": 339
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/dmesg.service",
+      "size": 409
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/docker.service",
+      "size": 1268
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/e2scrub_reap.service",
+      "size": 553
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/ephemeral-disk-warning.service",
+      "size": 356
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/grub-initrd-fallback.service",
+      "size": 409
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/grub2-common.service",
+      "size": 772
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/hosted-compute-agent.service",
+      "size": 262
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/hv-fcopy-daemon.service",
+      "size": 382
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/hv-kvp-daemon.service",
+      "size": 641
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/hv-vss-daemon.service",
+      "size": 360
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/networkd-dispatcher.service",
+      "size": 370
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/open-vm-tools.service",
+      "size": 466
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/php8.5-fpm.service",
+      "size": 542
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/pollinate.service",
+      "size": 404
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/primer.service",
+      "size": 528
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/rsyslog.service",
+      "size": 890
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/secureboot-db.service",
+      "size": 735
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/snapd.apparmor.service",
+      "size": 1333
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/snapd.autoimport.service",
+      "size": 487
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/snapd.core-fixup.service",
+      "size": 369
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/snapd.recovery-chooser-trigger.service",
+      "size": 550
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/snapd.seeded.service",
+      "size": 308
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/snapd.service",
+      "size": 797
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/ssh.service",
+      "size": 561
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/ssl-cert.service",
+      "size": 270
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/sysstat.service",
+      "size": 675
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/systemd-networkd.service",
+      "size": 2674
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/ua-reboot-cmds.service",
+      "size": 903
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/ubuntu-advantage.service",
+      "size": 1612
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/ufw.service",
+      "size": 341
+    },
+    {
+      "name": "etc/systemd/system/multi-user.target.wants/walinuxagent.service",
+      "size": 590
+    },
+    {
+      "name": "etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service",
+      "size": 781
+    },
+    {
+      "name": "etc/systemd/system/network.target.wants/walinuxagent-network-setup.service",
+      "size": 444
+    },
+    {
+      "name": "etc/systemd/system/open-vm-tools.service.requires/vgauth.service",
+      "size": 385
+    },
+    {
+      "name": "etc/systemd/system/primer.service",
+      "size": 528
+    },
+    {
+      "name": "etc/systemd/system/rescue.target.wants/grub-initrd-fallback.service",
+      "size": 409
+    },
+    {
+      "name": "etc/systemd/system/sleep.target.wants/grub-initrd-fallback.service",
+      "size": 409
+    },
+    {
+      "name": "etc/systemd/system/ssh.service.wants/sshd-keygen.service",
+      "size": 336
+    },
+    {
+      "name": "etc/systemd/system/ssh.socket.wants/sshd-keygen.service",
+      "size": 336
+    },
+    {
+      "name": "etc/systemd/system/sshd.service",
+      "size": 561
+    },
+    {
+      "name": "etc/systemd/system/sshd.service.wants/sshd-keygen.service",
+      "size": 336
+    },
+    {
+      "name": "etc/systemd/system/sshd@.service.wants/sshd-keygen.service",
+      "size": 336
+    },
+    {
+      "name": "etc/systemd/system/suspend-then-hibernate.target.wants/grub2-common.service",
+      "size": 772
+    },
+    {
+      "name": "etc/systemd/system/suspend.target.wants/grub2-common.service",
+      "size": 772
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/apparmor.service",
+      "size": 1191
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/blk-availability.service",
+      "size": 384
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/finalrd.service",
+      "size": 419
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/keyboard-setup.service",
+      "size": 287
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/lvm2-monitor.service",
+      "size": 586
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/multipathd.service",
+      "size": 865
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/netplan-configure.service",
+      "size": 879
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/open-iscsi.service",
+      "size": 1007
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/setvtrgb.service",
+      "size": 330
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/systemd-pstore.service",
+      "size": 815
+    },
+    {
+      "name": "etc/systemd/system/sysinit.target.wants/systemd-resolved.service",
+      "size": 1991
+    },
+    {
+      "name": "etc/systemd/system/syslog.service",
+      "size": 890
+    },
+    {
+      "name": "etc/systemd/system/vmtoolsd.service",
+      "size": 466
+    }
+  ],
+  "note": "小文本自动镜像，点开即 raw；大文件/数据库在快照里"
+}
