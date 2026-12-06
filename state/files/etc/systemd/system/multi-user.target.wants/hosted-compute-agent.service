@@ -3,7 +3,7 @@ Description=Job that runs the Hosted Compute Agent
 
 [Service]
 Environment="ENABLE_RUNNER_TRACING=true"
-Environment="HCA_CLOUD_PROVIDER=azure"
+Environment="HCA_CLOUD_PROVIDER=aws"
 ExecStart=/opt/hca/hosted-compute-agent
 User=runner
 Type=simple

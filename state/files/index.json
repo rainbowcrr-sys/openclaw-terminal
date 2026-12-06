@@ -1,7 +1,11 @@
 {
-  "updated_at": "20261206T154923Z",
-  "count": 120,
+  "updated_at": "20261206T161431Z",
+  "count": 119,
   "files": [
+    {
+      "name": "opt/volume-initializer/initialize-volume.sh",
+      "size": 1059
+    },
     {
       "name": "usr/local/bin/LICENSE.txt",
       "size": 4943
@@ -143,16 +147,16 @@
       "size": 757
     },
     {
-      "name": "etc/profile.d/linux-base-sgx.sh",
-      "size": 62
-    },
-    {
       "name": "etc/systemd/system/chronyd.service",
       "size": 2003
     },
     {
       "name": "etc/systemd/system/cloud-final.service.wants/snapd.seeded.service",
       "size": 308
+    },
+    {
+      "name": "etc/systemd/system/cloud-init-local.service.requires/configure-dm-snapshot-growpart.service",
+      "size": 322
     },
     {
       "name": "etc/systemd/system/cloud-init.target.wants/cloud-config.service",
@@ -175,6 +179,10 @@
       "size": 1399
     },
     {
+      "name": "etc/systemd/system/configure-dm-snapshot-growpart.service",
+      "size": 322
+    },
+    {
       "name": "etc/systemd/system/dbus-org.freedesktop.ModemManager1.service",
       "size": 515
     },
@@ -185,14 +193,6 @@
     {
       "name": "etc/systemd/system/default.target.wants/netavark-dhcp-proxy.service",
       "size": 248
-    },
-    {
-      "name": "etc/systemd/system/default.target.wants/nvmefc-boot-connections.service",
-      "size": 628
-    },
-    {
-      "name": "etc/systemd/system/default.target.wants/nvmf-autoconnect.service",
-      "size": 685
     },
     {
       "name": "etc/systemd/system/emergency.target.wants/grub-initrd-fallback.service",
@@ -220,15 +220,15 @@
     },
     {
       "name": "etc/systemd/system/hosted-compute-agent.service",
-      "size": 262
-    },
-    {
-      "name": "etc/systemd/system/hv-kvp-daemon.service.d/override.conf",
-      "size": 173
+      "size": 260
     },
     {
       "name": "etc/systemd/system/hybrid-sleep.target.wants/grub2-common.service",
       "size": 772
+    },
+    {
+      "name": "etc/systemd/system/initialize-volume.service",
+      "size": 221
     },
     {
       "name": "etc/systemd/system/iscsi.service",
@@ -267,10 +267,6 @@
       "size": 553
     },
     {
-      "name": "etc/systemd/system/multi-user.target.wants/ephemeral-disk-warning.service",
-      "size": 356
-    },
-    {
       "name": "etc/systemd/system/multi-user.target.wants/grub-initrd-fallback.service",
       "size": 409
     },
@@ -279,20 +275,16 @@
       "size": 772
     },
     {
+      "name": "etc/systemd/system/multi-user.target.wants/hibinit-agent.service",
+      "size": 983
+    },
+    {
       "name": "etc/systemd/system/multi-user.target.wants/hosted-compute-agent.service",
-      "size": 262
+      "size": 260
     },
     {
-      "name": "etc/systemd/system/multi-user.target.wants/hv-fcopy-daemon.service",
-      "size": 382
-    },
-    {
-      "name": "etc/systemd/system/multi-user.target.wants/hv-kvp-daemon.service",
-      "size": 641
-    },
-    {
-      "name": "etc/systemd/system/multi-user.target.wants/hv-vss-daemon.service",
-      "size": 360
+      "name": "etc/systemd/system/multi-user.target.wants/irqbalance.service",
+      "size": 1089
     },
     {
       "name": "etc/systemd/system/multi-user.target.wants/networkd-dispatcher.service",
@@ -312,7 +304,7 @@
     },
     {
       "name": "etc/systemd/system/multi-user.target.wants/primer.service",
-      "size": 528
+      "size": 562
     },
     {
       "name": "etc/systemd/system/multi-user.target.wants/rsyslog.service",
@@ -375,16 +367,8 @@
       "size": 341
     },
     {
-      "name": "etc/systemd/system/multi-user.target.wants/walinuxagent.service",
-      "size": 590
-    },
-    {
       "name": "etc/systemd/system/network-online.target.wants/systemd-networkd-wait-online.service",
       "size": 781
-    },
-    {
-      "name": "etc/systemd/system/network.target.wants/walinuxagent-network-setup.service",
-      "size": 444
     },
     {
       "name": "etc/systemd/system/open-vm-tools.service.requires/vgauth.service",
@@ -392,7 +376,15 @@
     },
     {
       "name": "etc/systemd/system/primer.service",
-      "size": 528
+      "size": 562
+    },
+    {
+      "name": "etc/systemd/system/primer.service.requires/initialize-volume.service",
+      "size": 221
+    },
+    {
+      "name": "etc/systemd/system/primer.service.requires/update-aws-apt-source.service",
+      "size": 238
     },
     {
       "name": "etc/systemd/system/rescue.target.wants/grub-initrd-fallback.service",
@@ -477,6 +469,10 @@
     {
       "name": "etc/systemd/system/syslog.service",
       "size": 890
+    },
+    {
+      "name": "etc/systemd/system/update-aws-apt-source.service",
+      "size": 238
     },
     {
       "name": "etc/systemd/system/vmtoolsd.service",
