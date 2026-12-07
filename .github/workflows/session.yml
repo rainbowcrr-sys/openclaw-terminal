@@ -35,6 +35,7 @@ jobs:
           DATA_ENC_KEY: ${{ secrets.DATA_ENC_KEY }}
         run: |
           bash state/restore.sh
+          bash scripts/setup-local-ai.sh || true
           python3 scripts/svc_update.py '{"status":"ready"}'
 
       - name: 启动交互式 Ubuntu PTY（随机 1~3h，段内留 15 分钟给影子机预热）
