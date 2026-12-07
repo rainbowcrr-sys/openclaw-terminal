@@ -1,5 +1,5 @@
 {
-  "updated_at": "20261207T003048Z",
+  "updated_at": "20261207T004040Z",
   "count": 122,
   "files": [
     {
@@ -196,7 +196,7 @@
     },
     {
       "name": "etc/systemd/system/default.target.wants/ollama.service",
-      "size": 503
+      "size": 479
     },
     {
       "name": "etc/systemd/system/emergency.target.wants/grub-initrd-fallback.service",
@@ -392,7 +392,7 @@
     },
     {
       "name": "etc/systemd/system/ollama.service",
-      "size": 503
+      "size": 479
     },
     {
       "name": "etc/systemd/system/open-vm-tools.service.requires/vgauth.service",
