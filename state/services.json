@@ -1,12 +1,12 @@
 {
-  "status": "ready",
-  "version": 1796609343206,
+  "status": "switching",
+  "version": 1796609346786,
   "site": "https://accept-found-following-steps.trycloudflare.com",
   "io": "https://envelope-syndrome-strong-ref.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-07T02:09:03Z",
+  "updated_at": "2026-12-07T02:09:06Z",
   "vm_id": "47729844344"
 }
