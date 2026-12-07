@@ -1,15 +1,15 @@
 {
   "v": 1,
   "alg": "AES-256-CBC + PBKDF2-SHA256(200000) + random salt + HMAC-SHA256",
-  "created_at": "2026-12-07T01:44:39Z",
-  "session_id": "47712894462",
+  "created_at": "2026-12-07T02:10:47Z",
+  "session_id": "47729844344",
   "dirs": [
     "/home/runner",
     "/var/www",
     "/srv"
   ],
-  "plain_bytes": 124911227,
-  "enc_bytes": 124911248,
+  "plain_bytes": 321738733,
+  "enc_bytes": 321738752,
   "key_source": "GitHub Actions Secret DATA_ENC_KEY",
   "note": "本目录下只有密文；明文只存在于 VM 的 /run/community/key 与内存里"
 }
