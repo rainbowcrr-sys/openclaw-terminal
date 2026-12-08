@@ -36,4 +36,14 @@ cat > "$HOME/.config/opencode/opencode.json" <<'JSON'
   "model": "ollama/qwen3.5:4b"
 }
 JSON
+
+# ---- Codex CLI（OpenAI 开源）接本地 Ollama ----
+if ! command -v codex >/dev/null 2>&1; then
+  npm config set prefix "$HOME/.local" >/dev/null 2>&1 || true
+  npm i -g @openai/codex || true
+fi
+mkdir -p "$HOME/.codex"
+printf 'model = "qwen3.5:4b"\nmodel_provider = "ollama"\noss_provider = "ollama"\n' > "$HOME/.codex/config.toml"
+export PATH="$HOME/.local/bin:$PATH"
+
 echo "SETUP_LOCAL_AI_OK ollama=$(command -v ollama || echo missing) opencode=$(command -v opencode || echo missing)"
