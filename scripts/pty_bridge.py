@@ -78,10 +78,8 @@ def put(path, obj, sha=None):
     return sha
 
 alive = True
-lines = []          # 兼容旧页面/仓库兜底：按行切好的文本
-tail = b''          # 当前行未换行部分
-chunks = []         # 原始字节增量 (seq, bytes)，新前端按 since 取，TUI 序列不丢
-STREAM_MAX = 262144
+lines = []          # 完整行
+tail = b''          # 当前行未换行部分（交互式脚本的半行提示就在这里）
 dirty = True        # 启动即推一帧，确保页面马上能看到新会话
 live_sha = None
 lock = threading.Lock()
@@ -96,10 +94,8 @@ def writer():
                 if not dirty: continue
                 snap = lines[-1999:]
                 cur_tail = tail.decode('utf-8', 'replace')
-                inc = b''.join(c[1] for c in chunks[-64:])
                 dirty = False
             payload = {'session_id': SID, 'lines': snap, 'tail': cur_tail,
-                       'data': base64.b64encode(inc).decode(),
                        'at': time.time(), 'dur_min': DUR_MIN}
             live_sha = put(LIVE, payload, live_sha)
         except Exception as e:
@@ -117,10 +113,6 @@ def norm_input(raw):
 def append(data):
     global tail, dirty, out_version
     with lock:
-        # 原始字节增量先留一份：按行切会破坏 TUI 的光标重绘序列
-        chunks.append((out_version + 1, bytes(data)))
-        while len(chunks) > 512 or sum(len(c[1]) for c in chunks) > STREAM_MAX:
-            chunks.pop(0)
         tail += data
         while b'\n' in tail:
             ln, tail = tail.split(b'\n', 1)
@@ -269,10 +261,8 @@ class IOHandler(BaseHTTPRequestHandler):
         while time.time() < deadline:
             with lock:
                 if out_version > since:
-                    inc = b''.join(c[1] for c in chunks if c[0] > since)
                     payload = {
                         'seq': out_version,
-                        'data': base64.b64encode(inc).decode(),
                         'lines': lines[-1999:],
                         'tail': tail.decode('utf-8', 'replace'),
                         'session_id': SID,
@@ -288,18 +278,6 @@ class IOHandler(BaseHTTPRequestHandler):
 
     def do_POST(self):
         u = urlparse(self.path)
-        if u.path == '/io/resize':
-            try:
-                n = int(self.headers.get('Content-Length', '0'))
-                obj = json.loads(self.rfile.read(n) or b'{}')
-                cols = max(20, min(400, int(obj.get('cols', 80))))
-                rows = max(5, min(200, int(obj.get('rows', 24))))
-                if io_fd[0] is not None:
-                    fcntl.ioctl(io_fd[0], termios.TIOCSWINSZ,
-                                struct.pack('HHHH', rows, cols, 0, 0))
-                return self._send(200, {'ok': True, 'cols': cols, 'rows': rows})
-            except Exception as e:
-                return self._send(200, {'ok': False, 'err': str(e)})
         if u.path != '/io/in':
             return self._send(404, {'ok': False})
         raw = b''
@@ -436,7 +414,6 @@ if pid == 0:
     # 真 Ubuntu 交互终端：256 色、彩色 PS1、标准作业控制。零启动横幅。
     os.environ['PS1'] = UBUNTU_PS1
     os.environ['TERM'] = 'xterm-256color'
-    os.environ['COLORTERM'] = 'truecolor'
     os.environ['DEBIAN_FRONTEND'] = 'noninteractive'
     os.environ['LS_COLORS'] = ('di=01;34:ln=01;36:ex=01;32:*.tar=01;31:*.gz=01;31:'
                                '*.py=01;33:*.js=01;33:*.md=01;36:*.html=01;35')
