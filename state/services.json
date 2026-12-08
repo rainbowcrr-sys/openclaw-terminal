@@ -1,12 +1,12 @@
 {
-  "status": "ready",
-  "version": 1796704067682,
+  "status": "switching",
+  "version": 1796704070913,
   "site": "https://sessions-assembled-viewing-album.trycloudflare.com",
   "io": "https://polymer-hose-techniques-mercy.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-08T04:27:47Z",
+  "updated_at": "2026-12-08T04:27:50Z",
   "vm_id": "47981924513"
 }
