@@ -1,12 +1,12 @@
 {
-  "status": "ready",
-  "version": 1796848034844,
+  "status": "switching",
+  "version": 1796848038785,
   "site": "https://positive-portsmouth-armstrong-aye.trycloudflare.com",
   "io": "https://britannica-stars-dip-computational.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-09T20:27:14Z",
+  "updated_at": "2026-12-09T20:27:18Z",
   "vm_id": "48390391994"
 }
