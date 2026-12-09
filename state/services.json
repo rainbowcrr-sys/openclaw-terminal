@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1796811748434,
+  "status": "ready",
+  "version": 1796811761235,
   "site": "https://audit-analyzed-toddler-lab.trycloudflare.com",
   "io": "https://lobby-demonstration-sea-constraint.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-09T10:22:28Z",
+  "updated_at": "2026-12-09T10:22:41Z",
   "vm_id": "48274028993"
 }
