@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1796942713823,
+  "status": "ready",
+  "version": 1796942727639,
   "site": "https://turtle-vatican-preservation-startup.trycloudflare.com",
   "io": "https://shop-phil-dependent-return.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-10T22:45:13Z",
+  "updated_at": "2026-12-10T22:45:27Z",
   "vm_id": "48658905734"
 }
