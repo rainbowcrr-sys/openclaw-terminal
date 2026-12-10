@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1796925465455,
+  "status": "ready",
+  "version": 1796925477453,
   "site": "https://kennedy-transaction-damaged-textile.trycloudflare.com",
   "io": "https://convenient-garcia-tells-marco.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-10T17:57:45Z",
+  "updated_at": "2026-12-10T17:57:57Z",
   "vm_id": "48601872098"
 }
