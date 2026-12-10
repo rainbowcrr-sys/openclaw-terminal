@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1796910343005,
+  "status": "ready",
+  "version": 1796910354614,
   "site": "https://shall-clarity-vocabulary-sensor.trycloudflare.com",
   "io": "https://yes-aqua-tired-computer.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-10T13:45:43Z",
+  "updated_at": "2026-12-10T13:45:54Z",
   "vm_id": "48551019879"
 }
