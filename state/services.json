@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1797018157585,
+  "status": "ready",
+  "version": 1797018169169,
   "site": "https://census-fingers-establish-host.trycloudflare.com",
   "io": "https://sapphire-governance-grey-invitations.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-11T19:42:37Z",
+  "updated_at": "2026-12-11T19:42:49Z",
   "vm_id": "48854528282"
 }
