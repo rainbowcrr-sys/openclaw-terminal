@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1797033029896,
+  "status": "ready",
+  "version": 1797033041656,
   "site": "https://produced-arbor-cycles-celebration.trycloudflare.com",
   "io": "https://barriers-webpage-dodge-paris.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-11T23:50:29Z",
+  "updated_at": "2026-12-11T23:50:41Z",
   "vm_id": "48895896312"
 }
