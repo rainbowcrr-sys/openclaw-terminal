@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1797052849637,
+  "status": "ready",
+  "version": 1797052861139,
   "site": "https://albuquerque-robot-provincial-retrieval.trycloudflare.com",
   "io": "https://told-investing-powerseller-male.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-12T05:20:49Z",
+  "updated_at": "2026-12-12T05:21:01Z",
   "vm_id": "48932439842"
 }
