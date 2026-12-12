@@ -1,12 +1,12 @@
 {
-  "status": "switching",
-  "version": 1797094228732,
+  "status": "ready",
+  "version": 1797094240089,
   "site": "https://academy-adapters-petroleum-thumbzilla.trycloudflare.com",
   "io": "https://charitable-dozens-bid-playback.trycloudflare.com",
   "panel": "https://openclawterminal.rainbowcrrsys.de5.net",
   "site_url": "https://framework.rainbowcrrsys.de5.net",
   "panel_url": "https://openclawterminal.rainbowcrrsys.de5.net",
   "note": "纯架构骨架：无固定站点业务；接力只换隧道不改域名",
-  "updated_at": "2026-12-12T16:50:28Z",
+  "updated_at": "2026-12-12T16:50:40Z",
   "vm_id": "48996875750"
 }
